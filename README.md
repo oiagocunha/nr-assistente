@@ -137,7 +137,3 @@ PDFs oficiais em `data/raw/`, baixados das páginas das normas em gov.br (Minist
 - NR-04: `nr-04-atualizada-2023.pdf` (redação da Portaria MTP nº 2.318/2022, alterada pela 4.219/2022)
 - NR-05: `NR05atualizada2023.pdf`
 - NR-06: `nr-06-atualizada-2025-ii.pdf`
-
-## Sobre o desenvolvimento
-
-Desenvolvido com apoio do Claude Code (assistente de programação com IA). As decisões, a revisão do código e a conferência dos quadros contra as normas são minhas.
