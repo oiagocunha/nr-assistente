@@ -1,0 +1,775 @@
+{
+  "data": "2026-12-03T16:00:17",
+  "modelo": "gemini-3.5-flash-lite",
+  "juiz": "gemini-3.5-flash-lite",
+  "embeddings": "gemini-embedding-001",
+  "resultados": [
+    {
+      "id": "c01",
+      "categoria": "calculo",
+      "pergunta": "Uma empresa de desenvolvimento de software sob encomenda (CNAE 6201-5/01) tem 120 empregados num único estabelecimento. Quantos integrantes deve ter a CIPA?",
+      "agente": {
+        "resposta": "Para o CNAE 62.01-5/01 (Desenvolvimento de programas de computador sob encomenda), o **Grau de Risco é 2** (NR-04, Anexo I, p. 24).\n\nConsiderando um total de **120 empregados** no estabelecimento, o dimensionamento da CIPA é:\n\n* **Efetivos:** 2\n* **Suplentes:** 1\n* **Total de integrantes:** 3\n\n**Fonte:** NR-05, Quadro I — Dimensionamento da CIPA (página 11).",
+        "rota": "calculo",
+        "ferramentas": [
+          {
+            "nome": "consultar_grau_risco",
+            "args": {
+              "cnae_codigo": "6201-5/01"
+            }
+          },
+          {
+            "nome": "dimensionar_cipa",
+            "args": {
+              "numero_empregados": 120,
+              "grau_risco": 2
+            }
+          }
+        ],
+        "trechos": [],
+        "latencia_s": 40.18,
+        "correta": true,
+        "justificativa": "A resposta identificou corretamente o grau de risco 2 e o dimensionamento da CIPA com 2 efetivos e 1 suplente, atendendo a todos os pontos obrigatórios da referência."
+      },
+      "baseline": {
+        "resposta": "Para responder a esta pergunta, precisamos consultar a **NR-05 (Comissão Interna de Prevenção de Acidentes e Assédio)**.\n\n1. **Enquadramento do CNAE:** O CNAE 6201-5/01 (Desenvolvimento de software sob encomenda) possui **Grau de Risco 1**, conforme o Quadro I da NR-04 (aplicado subsidiariamente pela NR-05 para dimensionamento).\n2. **Dimensionamento:** O Quadro I da NR-05 relaciona o Grau de Risco 1 com o número de empregados (120 empregados).\n\nA CIPA terá **4 (quatro) membros efetivos** e **3 (três) suplentes** (totalizando 7 representantes da empresa/empregador), além dos representantes do empregador igual número.\n\n**Fundamentação Legal:** \nItem **5.4.2** e **Quadro I (Dimensionamento da CIPA)** da **NR-05**.",
+        "latencia_s": 10.55,
+        "correta": false,
+        "justificativa": "A resposta indica incorretamente que o CNAE 6201-5/01 possui Grau de Risco 1 e dimensionamento incorreto da CIPA (o correto é Grau de Risco 2, 2 efetivos e 1 suplente)."
+      }
+    },
+    {
+      "id": "c02",
+      "categoria": "calculo",
+      "pergunta": "Um supermercado (CNAE 47.11-3) tem 600 empregados. Qual o dimensionamento do SESMT?",
+      "agente": {
+        "resposta": "Com base nas informações fornecidas:\n\n* **Grau de Risco:** 2 (Atividade CNAE 47.11-3 — *Comércio varejista de mercadorias em geral, com predominância de produtos alimentícios - hipermercados e supermercados*).\n* **Fonte do Grau de Risco:** NR-04, Anexo I (PDF oficial, p. 20).\n* **Dimensionamento do SESMT:**\n  * **Técnico de Segurança do Trabalho:** 1 (tempo integral).\n* **Fonte do Dimensionamento:** NR-04, Anexo II - Dimensionamento do SESMT (PDF oficial, p. 30-31).\n\n**Observações:**\n* Faixa de empregados considerada: 501 a 1.000.\n* Carga horária do Técnico de Segurança do Trabalho: 44 horas semanais (item 4.3.5).",
+        "rota": "calculo",
+        "ferramentas": [
+          {
+            "nome": "consultar_grau_risco",
+            "args": {
+              "cnae_codigo": "47.11-3"
+            }
+          },
+          {
+            "nome": "dimensionar_sesmt",
+            "args": {
+              "numero_trabalhadores": 600,
+              "grau_risco": 2
+            }
+          }
+        ],
+        "trechos": [],
+        "latencia_s": 38.57,
+        "correta": true,
+        "justificativa": "A resposta indicou corretamente o grau de risco 2 e o dimensionamento de 1 técnico de segurança do trabalho para a faixa de 501 a 1000 empregados, sem exigir outros profissionais."
+      },
+      "baseline": {
+        "resposta": "Para um supermercado (CNAE 47.11-3, que possui **Grau de Risco 2** conforme o Quadro I da NR-04) com **600 empregados**, o dimensionamento do Serviço Especializado em Engenharia de Segurança e em Medicina do Trabalho (SESMT) é o seguinte:\n\n*   **Técnico de Segurança do Trabalho:** 1 profissional\n*   **Engenheiro de Segurança do Trabalho:** Não obrigatório*\n*   **Auxiliar de Enfermagem do Trabalho:** Não obrigatório*\n*   **Enfermeiro do Trabalho:** Não obrigatório*\n*   **Médico do Trabalho:** Não obrigatório*\n\n*(Nota: Conforme a gradação da NR-04, para o Grau de Risco 2, a obrigatoriedade de Engenheiro, Médico e profissionais de enfermagem só se inicia em faixas superiores de empregados).*\n\n**Fundamentação Legal:** \nItem **4.2** e **Quadro II** da **Norma Regulamentadora nº 04 (NR-04)**.",
+        "latencia_s": 4.67,
+        "correta": true,
+        "justificativa": "A resposta contém todos os pontos obrigatórios corretos: grau de risco 2, exatamente 1 técnico de segurança do trabalho e nenhum outro profissional exigido para a faixa de 600 empregados."
+      }
+    },
+    {
+      "id": "c03",
+      "categoria": "calculo",
+      "pergunta": "Um hospital (CNAE 86.10-1) tem 800 trabalhadores. Como deve ser o SESMT?",
+      "agente": {
+        "resposta": "Para a atividade de atendimento hospitalar (CNAE 86.10-1), o grau de risco é **3** (NR-04, Anexo I, página 28).\n\nConsiderando o estabelecimento de saúde com **800 trabalhadores**, o dimensionamento do SESMT (NR-04, Anexo II, páginas 30-31) é o seguinte:\n\n* **Técnico de Segurança do Trabalho:** 3 (tempo integral)\n* **Engenheiro de Segurança do Trabalho:** 1 (tempo parcial)\n* **Enfermeiro do Trabalho:** 1 (tempo integral)\n* **Médico do Trabalho:** 1 (tempo parcial)\n\n**Observações relevantes:**\n* **Observação A do Anexo II:** Hospitais, ambulatórios, maternidades, casas de saúde e repouso, clínicas e similares com mais de 500 trabalhadores devem contar, obrigatoriamente, com um enfermeiro do trabalho em tempo integral.\n* **Jornada de trabalho:** O tempo parcial corresponde a no mínimo 15 horas semanais, e o tempo integral a 30 horas semanais para engenheiros, médicos e enfermeiros, e 44 horas semanais para técnicos de segurança.",
+        "rota": "calculo",
+        "ferramentas": [
+          {
+            "nome": "consultar_grau_risco",
+            "args": {
+              "cnae_codigo": "86.10-1"
+            }
+          },
+          {
+            "nome": "dimensionar_sesmt",
+            "args": {
+              "numero_trabalhadores": 800,
+              "grau_risco": 3,
+              "estabelecimento_de_saude": true
+            }
+          }
+        ],
+        "trechos": [],
+        "latencia_s": 28.12,
+        "correta": true,
+        "justificativa": "A resposta apresenta todos os profissionais exigidos pelo dimensionamento da NR-04 para a faixa e grau de risco corretos, incluindo o enfermeiro do trabalho em tempo integral devido à observação de hospitais."
+      },
+      "baseline": {
+        "resposta": "Para um hospital com 800 trabalhadores (CNAE 86.10-1, que possui **Grau de Risco 3**), o dimensionamento do SESMT (Serviço Especializado em Engenharia de Segurança e em Medicina do Trabalho) exige os seguintes profissionais:\n\n*   **Técnico de Segurança do Trabalho:** 3 profissionais\n*   **Engenheiro de Segurança do Trabalho:** 1 profissional\n*   **Auxiliar de Enfermagem do Trabalho:** 2 profissionais\n*   **Enfermeiro do Trabalho:** 1 profissional\n*   **Médico do Trabalho:** 1 profissional\n\n**Fundamentação legal:** \nItem **4.2.1** e **Quadro II** da **NR-04** (Norma Regulamentadora nº 04).",
+        "latencia_s": 6.56,
+        "correta": false,
+        "justificativa": "A resposta inclui profissionais adicionais (Auxiliar de Enfermagem do Trabalho) que não constam nos pontos obrigatórios da referência para este dimensionamento."
+      }
+    },
+    {
+      "id": "c04",
+      "categoria": "calculo",
+      "pergunta": "Uma construtora (CNAE 41.20-4) tem um canteiro de obras com 300 empregados. Quantos integrantes deve ter a CIPA desse canteiro?",
+      "agente": {
+        "resposta": "Com base no CNAE **41.20-4** (Construção de edifícios), o grau de risco da atividade é **3** (Conforme **NR-04, Anexo I, p. 17**).\n\nPara um estabelecimento com **300 empregados** e Grau de Risk 3, o dimensionamento da CIPA (conforme o **Quadro I da NR-05, p. 11**) é o seguinte:\n\n- **Efetivos:** 4\n- **Suplentes:** 2\n- **Total de integrantes:** 6\n\n**Observação:** A CIPA é constituída por estabelecimento (item 5.4.1 da NR-05).",
+        "rota": "calculo",
+        "ferramentas": [
+          {
+            "nome": "consultar_grau_risco",
+            "args": {
+              "cnae_codigo": "41.20-4"
+            }
+          },
+          {
+            "nome": "dimensionar_cipa",
+            "args": {
+              "numero_empregados": 300,
+              "grau_risco": 3
+            }
+          }
+        ],
+        "trechos": [],
+        "latencia_s": 38.15,
+        "correta": true,
+        "justificativa": "A resposta identificou corretamente o grau de risco 3 e o dimensionamento da CIPA com 4 membros efetivos e 2 suplentes, conforme o Quadro I da NR-05 para 300 empregados."
+      },
+      "baseline": {
+        "resposta": "Para um canteiro de obras com 300 empregados e CNAE 41.20-4 (Risco 3), a CIPA deve ter **4 (quatro) membros efetivos** (sendo 2 representantes do empregador e 2 representantes dos empregados) e **3 (três) suplentes** (sendo 2 representantes do empregador e 1 representante dos empregados), totalizando **7 integrantes**.\n\n**Fundamentação legal:** \n* Dimensionamento conforme o **Quadro I da NR-05**, cruzando o Grau de Risco 3 (CNAE 41.20-4 possui Grau de Risco 3 conforme o Quadro I da NR-04) com a faixa de 251 a 500 empregados.\n* Aplicação específica para a construção civil conforme o item **18.32.2 da NR-18** (*\"A CIPA deve ser dimensionada em função do número de trabalhadores do canteiro de obras, observado o Quadro I da NR-05\"*).",
+        "latencia_s": 8.99,
+        "correta": false,
+        "justificativa": "A resposta está incorreta porque indica 3 suplentes, enquanto o Quadro I da NR-05 para a faixa mencionada exige 2 suplentes."
+      }
+    },
+    {
+      "id": "c05",
+      "categoria": "calculo",
+      "pergunta": "Um estabelecimento de grau de risco 4 tem 45 empregados. Ele precisa de SESMT? E quantos integrantes na CIPA?",
+      "agente": {
+        "resposta": "### **1. SESMT**\n* **Obrigatório?** Não.\n* **Justificativa:** Para o Grau de Risco 4 com 45 trabalhadores, o Anexo II da **NR-04** (p. 30-31) indica que não é obrigatório o dimensionamento de SESMT próprio (faixa abaixo de 50 trabalhadores). Devem ser observadas as regras de SESMT regionalizado ou estadual, se aplicável, e a designação de responsável/representante conforme as normas.\n\n### **2. CIPA**\n* **Dimensionamento:** \n  * **Efetivos:** 2\n  * **Suplentes:** 1\n  * **Total:** 3 integrantes (mais o designado ou comissão correspondente conforme o dimensionamento do estabelecimento).\n* **Fonte:** Quadro I da **NR-05** (p. 11), faixa de 30 a 50 empregados para o Grau de Risco 4.",
+        "rota": "calculo",
+        "ferramentas": [
+          {
+            "nome": "dimensionar_sesmt",
+            "args": {
+              "estabelecimento_de_saude": false,
+              "grau_risco": 4,
+              "numero_trabalhadores": 45
+            }
+          },
+          {
+            "nome": "dimensionar_cipa",
+            "args": {
+              "grau_risco": 4,
+              "numero_empregados": 45
+            }
+          }
+        ],
+        "trechos": [],
+        "latencia_s": 22.41,
+        "correta": true,
+        "justificativa": "A resposta atendeu corretamente a todos os pontos obrigatórios exigidos pela referência, informando a dispensa de SESMT próprio e o dimensionamento correto da CIPA de 2 efetivos e 1 suplente."
+      },
+      "baseline": {
+        "resposta": "**1. Sobre o SESMT:**\n**Não é obrigatório.** O dimensionamento do SESMT (Serviço Especializado em Engenharia de Segurança e em Medicina do Trabalho) para empresas de Grau de Risco 4 só é obrigatório a partir de **50 empregados**. \n\n* **Fundamentação:** Quadro II da **NR-04** (Dimensionamento do SESMT).\n\n---\n\n**2. Sobre a CIPA:**\n**Sim, é obrigatório.** A empresa deve constituir CIPA (Comissão Interna de Prevenção de Acidentes e Assédio). Para o dimensionamento com 45 empregados e Grau de Risco 4, a CIPA terá **1 membro efetivo** e **1 suplente** (representantes do empregador), mais igual número de representantes dos empregados.\n\n* **Fundamentação:** Quadro I da **NR-05** (Dimensionamento da CIPA).",
+        "latencia_s": 17.96,
+        "correta": false,
+        "justificativa": "A resposta errou o dimensionamento da CIPA, indicando 1 efetivo em vez de 2 efetivos (além de 1 suplente) conforme o Quadro I da NR-05 para a faixa de 30 a 50 empregados no grau de risco 4."
+      }
+    },
+    {
+      "id": "c06",
+      "categoria": "calculo",
+      "pergunta": "Quais profissionais o SESMT deve ter num estabelecimento de grau de risco 4 com 3.000 trabalhadores?",
+      "agente": {
+        "resposta": "Para um estabelecimento com **3.000 trabalhadores** e **Grau de Risco 4**, o dimensionamento mínimo obrig atório do SESMT (conforme o Anexo II da NR-04) é o seguinte:\n\n* **Técnico de Segurança do Trabalho:** 8 profissionais (tempo integral)\n* **Engenheiro de Segurança do Trabalho:** 2 profissionais (tempo integral)\n* **Auxiliar/Técnico de Enfermagem do Trabalho:** 1 profissional (tempo integral)\n* **Enfermeiro do Trabalho:** 1 profissional (tempo integral)\n* **Médico do Trabalho:** 2 profissionais (tempo integral)\n\n**Fonte:** NR-04, Anexo II – Dimensionamento do SESMT (p. 30-31).\n\n**Observações:**\n- Tempo integral corresponde a 30 horas semanais para engenheiro, médico e enfermeiro (item 4.3.7) e 44 horas semanais para técnicos de segurança e de enfermagem (item 4.3.5).\n- Se houver diferença entre a atividade principal do CNPJ e a atividade preponderante (a que possui o maior número de empregados), deve ser considerado o **maior** grau de risco entre as duas (itens 4.5.1 a 4.5.1.2.1).",
+        "rota": "calculo",
+        "ferramentas": [
+          {
+            "nome": "dimensionar_sesmt",
+            "args": {
+              "estabelecimento_de_saude": false,
+              "grau_risco": 4,
+              "numero_trabalhadores": 3000
+            }
+          }
+        ],
+        "trechos": [],
+        "latencia_s": 31.69,
+        "correta": true,
+        "justificativa": "A resposta está correta, pois apresenta exatamente a quantidade de profissionais exigida pela NR-04 (Anexo II) para a faixa de 2.001 a 3.500 trabalhadores com grau de risco 4, além de conter informações adicionais corretas."
+      },
+      "baseline": {
+        "resposta": "Para um estabelecimento com **Grau de Risco 4** e **3.000 trabalhadores**, o SESMT (Serviço Especializado em Engenharia de Segurança e em Medicina do Trabalho) deve ser composto pelos seguintes profissionais:\n\n*   **Engenheiro de Segurança do Trabalho:** 3 profissionais\n*   **Médico do Trabalho:** 3 profissionais\n*   **Enfermeiro do Trabalho:** 3 profissionais\n*   **Técnico de Enfermagem do Trabalho:** 6 profissionais\n*   **Técnico de Segurança do Trabalho:** 9 profissionais\n\n**Fundamentação legal:**\nA resposta é baseada no **Quadro II da NR-4** (Norma Regulamentadora nº 4), que relaciona o dimensionamento do SESMT com base no grau de risco da atividade principal da empresa e no número total de empregados no estabelecimento (na faixa de 2.501 a 3.500 empregados, para o grau de risco 4).",
+        "latencia_s": 8.94,
+        "correta": false,
+        "justificativa": "A resposta forneceu os quantitativos de profissionais divergentes dos exigidos pela NR-04 (Anexo II) para a faixa de trabalhadores e grau de risco informados."
+      }
+    },
+    {
+      "id": "c07",
+      "categoria": "calculo",
+      "pergunta": "Como fica o SESMT de um estabelecimento de grau de risco 3 com 9.500 trabalhadores?",
+      "agente": {
+        "resposta": "Para um estabelecimento de **Grau de Risco 3** com **9.500 trabalhadores**, a composição mínima do SESMT é a seguinte:\n\n* **Técnico de Segurança do Trabalho:** 11 profissionais (tempo integral)\n* **Engenheiro de Segurança do Trabalho:** 3 profissionais (tempo integral)\n* **Médico do Trabalho:** 3 profissionais (tempo integral)\n* **Auxiliar/Técnico de Enfermagem do Trabalho:** 2 profissionais (tempo integral)\n* **Enfermeiro do Trabalho:** 1 profissional (tempo integral)\n\n**Fonte:** NR-04, Anexo II – Dimensionamento do SESMT (p. 30-31).\n\n**Observações relevantes:**\n* **Acima de 5.000 empregados:** O dimensionamento corresponde à faixa de 3.501 a 5.000 acrescido de 1 grupo para cada 4.000 ou fração acima de 2.000 (conforme nota ** do Anexo II).\n* **Jornada:** O tempo integral para engenheiros, médicos e enfermeiros do trabalho é de 30 horas semanais. Para técnicos de segurança e auxiliares/técnicos de enfermagem, é de 44 horas semanais (itens 4.3.5 e 4.3.7 da NR-04).",
+        "rota": "calculo",
+        "ferramentas": [
+          {
+            "nome": "dimensionar_sesmt",
+            "args": {
+              "grau_risco": 3,
+              "numero_trabalhadores": 9500
+            }
+          }
+        ],
+        "trechos": [],
+        "latencia_s": 23.88,
+        "correta": true,
+        "justificativa": "A resposta está correta pois apresenta exatamente todos os profissionais exigidos pela NR-04 para o dimensionamento do SESMT no caso especificado."
+      },
+      "baseline": {
+        "resposta": "Para um estabelecimento com **9.500 trabalhadores** e **Grau de Risco 3**, a dimensionamento do SESMT (Serviço Especializado em Engenharia de Segurança e em Medicina do Trabalho) exige profissionais em tempo integral, com exigência de médicos do trabalho, engenheiros de segurança, enfermeiros, técnicos de enfermagem e técnicos de segurança do trabalho.\n\nComo a tabela da NR-4 prevê o dimensionamento padrão **até 5.000 empregados**, aplica-se a regra de gradação para estabelecimentos que excedem esse limite.\n\nO dimensionamento para esse estabelecimento é:\n\n*   **Engenheiro de Segurança do Trabalho:** 2 profissionais\n*   **Médico do Trabalho:** 2 profissionais\n*   **Enfermeiro do Trabalho:** 1 profissional\n*   **Técnico de Enfermagem do Trabalho:** 3 profissionais\n*   **Técnico de Segurança do Trabalho:** 5 profissionais\n\n*(Nota: Para cada grupo de 4.000 trabalhadores acima de 5.000, adiciona-se mais um profissional de cada categoria, conforme o dimensionamento proporcional da norma).*\n\n**Fundamentação legal:** \nItem **4.2.1** e **Quadro II (Dimensionamento do SESMT)** da **NR-4 (Norma Regulamentadora nº 4)**.",
+        "latencia_s": 8.48,
+        "correta": false,
+        "justificativa": "A resposta apresenta valores incorretos para a composição do SESMT em relação aos pontos obrigatórios da referência."
+      }
+    },
+    {
+      "id": "c08",
+      "categoria": "calculo",
+      "pergunta": "Quantos integrantes deve ter a CIPA de um estabelecimento de grau de risco 2 com 15.000 empregados?",
+      "agente": {
+        "resposta": "O dimensionamento da CIPA para um estabelecimento com ** grau de risco 2** e **15.000 empregados** é o seguinte:\n\n* **Integrantes Efetivos:** 12\n* **Integrantes Suplentes:** 10\n* **Grupos adicionais:** 2 (acréscimo sobre a faixa de 5.001 a 10.000 empregados, conforme a regra de dimensionamento).\n\n**Fonte:** NR-05, Quadro I — Dimensionamento da CIPA (Página 11).",
+        "rota": "calculo",
+        "ferramentas": [
+          {
+            "nome": "dimensionar_cipa",
+            "args": {
+              "numero_empregados": 15000,
+              "grau_risco": 2
+            }
+          }
+        ],
+        "trechos": [],
+        "latencia_s": 37.15,
+        "correta": true,
+        "justificativa": "A resposta contém todos os pontos obrigatórios corretos (12 efetivos e 10 suplentes) e está em conformidade com a NR-05."
+      },
+      "baseline": {
+        "resposta": "A CIPA (Comissão Interna de Prevenção de Accidents e Harassment) para um estabelecimento com 15.000 empregados e Grau de Risk 2 deve ter **20 representantes do empregador** e **20 representantes dos empregados** (totalizando 40 membros efetivos), além dos respectivos suplentes (também 20 de cada, totalizando 40 suplentes).\n\n**Fundamentação Legal:**\nA resposta é obtida cruzando a **Tabela I** com a **Tabela III** da **NR-5** (Norma Regulamentadora nº 5). \n\n* Para o **Grupo C-2** (que abrange o Grau de Risco 2, conforme o dimensionamento da tabela I da NR-5):\n  * A proporção estabelecida na Tabela III para o dimensionamento da CIPA acima de 10.000 empregados é de **mais 4 membros por grupo de 2.500 empregados** (ou fração superior a 1.250), além dos limites da tabela anterior.\n  * Fazendo o cálculo para 15.000 empregados: a tabela base vai até 4.001 a 10.000 empregados (que exige 16 membros). Para os 5.000 empregados excedentes (divididos em dois blocos de 2.500), adicionam-se 4 membros para cada bloco (+8), totalizando **24 membros**. \n\n* **Correção pelo Anexo I / Tabela III da NR-5:** Especificamente para o dimensionamento, o **item 5.6.4** da NR-5 remete ao dimensionamento correto da **Tabela I do Dimensionamento da CIPA** (Quadro I da NR-5). \n  * Verificando o **Quadro I da NR-5** para o **Grau de Risco 2**:\n    * De 4.001 a 10.000: 16 efetivos e 16 suplentes.\n    * Acima de 10.000, acrescenta-se **4 membros efetivos (e 4 suplentes) para cada grupo de 2.500 empregados**.\n    * Como temos 5.000 empregados além dos 10.000 (dois grupos de 2.500), adiciona-se $2 \\times 4 = 8$ membros.\n    * Total final: $16 + 8 =$ **24 representantes efetivos do empregador e 24 representantes efetivos dos empregados**, com igual número de suplentes (24 + 24). \n\n* **Item da NR:** **NR-5, Quadro I (Dimensionamento da CIPA)** e **item 5.6.4** da Portaria MTP nº 4.227/2022 (NR-5 atualizada).",
+        "latencia_s": 11.19,
+        "correta": false,
+        "justificativa": "A resposta indica números incorretos de membros da CIPA, divergindo totalmente dos pontos obrigatórios de 12 efetivos e 10 suplentes."
+      }
+    },
+    {
+      "id": "c09",
+      "categoria": "calculo",
+      "pergunta": "Grau de risco 1 com 7.500 trabalhadores - qual o dimensionamento do SESMT?",
+      "agente": {
+        "resposta": "Para um estabelecimento com **7.500 trabalhadores** e **Grau de Risco 1**, a composição mínima do SESMT é a seguinte:\n\n* **Técnico de Segurança do Trabalho:** 3 (tempo integral)\n* **Engenheiro de Segurança do Trabalho:** 1 (tempo integral) + 1 (tempo parcial)\n* **Auxiliar/Técnico de Enfermagem do Trabalho:** 2 (tempo integral)\n* **Enfermeiro do Trabalho:** 1 (tempo parcial)\n* **Médico do Trabalho:** 1 (tempo integral) + 1 (tempo parcial)\n\n**Fonte:** NR-04, Anexo II – Dimensionamento do SESMT (pág. 30-31 do PDF oficial).\n\n**Observações importantes:**\n* **Tempo parcial (\\*):** Corresponde a no mínimo 15 horas semanais. Tempo integral: 30 horas semanais para Engenheiro, Médico e Enfermeiro do Trabalho; para Técnico de Segurança e Auxiliar/Técnico de Enfermagem do Trabalho, aplica-se a jornada normal da empresa (observando os limites legais).\n* **Regra de dimensionamento (acima de 5.000):** O dimensionamento corresponde à faixa de 3.501 a 5.000 empregados acrescido de 1 grupo adicional de profissionais para cada grupo de 4.000 ou fração acima de 2.000 empregados (conforme nota ** do Anexo II).",
+        "rota": "calculo",
+        "ferramentas": [
+          {
+            "nome": "dimensionar_sesmt",
+            "args": {
+              "grau_risco": 1,
+              "numero_trabalhadores": 7500,
+              "estabelecimento_de_saude": false
+            }
+          }
+        ],
+        "trechos": [],
+        "latencia_s": 29.41,
+        "correta": true,
+        "justificativa": "A resposta está correta, pois apresenta exatamente todos os profissionais exigidos pela NR-04 para o dimensionamento do SESMT (3 técnicos, 1 engenheiro integral e 1 parcial, 2 auxiliares ou técnicos de enfermagem, 1 enfermeiro parcial, 1 médico integral e 1 parcial) e inclui justificativas e dados corretos."
+      },
+      "baseline": {
+        "resposta": "Para um estabelecimento com **7.500 trabalhadores** e **Grau de Riscos 1**, **não há obrigatoriedade de constituição de SESMT** (Serviço Especializado em Engenharia de Segurança e em Medicina do Trabalho). \n\n**Fundamentação legal:**\nO dimensionamento do SESMT é regulamentado pela **NR-04 (Norma Regulamentadora nº 4)**, especificamente no **Quadro II** (Dimensionamento do SESMT). \n\nDe acordo com o Quadro II da NR-04, para o Grau de Risco 1, a obrigatoriedade de dimensionar profissionais de SESMT só se inicia a partir de **10.001 trabalhadores**. Para empresas com o mesmo grau de risco entre 5.001 e 10.000 empregados, a norma não exige o dimensionamento de equipe própria de SESMT.",
+        "latencia_s": 7.15,
+        "correta": false,
+        "justificativa": "A resposta afirma incorretamente que não há obrigatoriedade de SESMT para 7.500 trabalhadores no Grau de Risco 1, quando a NR-04 exige dimensionamento para essa faixa."
+      }
+    },
+    {
+      "id": "c10",
+      "categoria": "calculo",
+      "pergunta": "Qual o grau de risco do CNAE 35.11-5?",
+      "agente": {
+        "resposta": "O CNAE **35.11-5** (Geração de energia elétrica) possui **Grau de Risco 3**.\n\n**Fonte:** NR-04, Anexo I (PDF oficial, p. 16).",
+        "rota": "calculo",
+        "ferramentas": [
+          {
+            "nome": "consultar_grau_risco",
+            "args": {
+              "cnae_codigo": "35.11-5"
+            }
+          }
+        ],
+        "trechos": [],
+        "latencia_s": 21.54,
+        "correta": true,
+        "justificativa": "A resposta informa corretamente que o grau de risco do CNAE 35.11-5 é 3, conforme exigido pela referência e pontos obrigatórios."
+      },
+      "baseline": {
+        "resposta": "O CNAE 35.11-5 (Geração de energia elétrica) possui **Grau de Riscos 4**.\n\n**Fundamentação:** Item CNAE da **NR-4** (Norma Regulamentadora nº 4), Anexo I.",
+        "latencia_s": 8.14,
+        "correta": false,
+        "justificativa": "A resposta indica grau de risco 4, mas a referência correta para o CNAE 35.11-5 é grau de risco 3."
+      }
+    },
+    {
+      "id": "c11",
+      "categoria": "calculo",
+      "pergunta": "Um escritório de contabilidade (CNAE 69.20-6) com 25 empregados precisa constituir CIPA?",
+      "agente": {
+        "resposta": "O escritório de contabilidade (CNAE 69.20-6) possui **Grau de Risco 1** (conforme a NR-04, Anexo I, p. 25). \n\nPara o quantitativo de **25 empregados**, o dimensionamento pelo Quadro I da NR-05 indica que **não há constituição de CIPA** (o dimensionamento para esta faixa prevê 0 efetivos e 0 suplentes).\n\n**Observações importantes (NR-05, item 5.4.13):**\n* Os estabelecimentos que não se enquadrem no Quadro I da NR-05 e não sejam atendidos por SESMT devem **nomear um representante** entre os empregados para cumprir as atribuições da CIPA.\n* Fonte: NR-05, Quadro I (Dimensionamento da CIPA, p. 11).",
+        "rota": "calculo",
+        "ferramentas": [
+          {
+            "nome": "consultar_grau_risco",
+            "args": {
+              "cnae_codigo": "69.20-6"
+            }
+          },
+          {
+            "nome": "dimensionar_cipa",
+            "args": {
+              "grau_risco": 1,
+              "numero_empregados": 25
+            }
+          }
+        ],
+        "trechos": [],
+        "latencia_s": 38.25,
+        "correta": true,
+        "justificativa": "A resposta acertou o grau de risco 1, concluiu corretamente que não é preciso constituir CIPA para 25 empregados e mencionou a obrigatoriedade de nomear um representante."
+      },
+      "baseline": {
+        "resposta": "**Não.** \n\nO escritório de contabilidade com 25 empregados **não** precisa constituir CIPA (Comissão Interna de Prevenção de Accidents e Harassments). \n\n**Fundamentação Legal:**\nConforme a **NR-05 (Norma Regulamentadora nº 5)**, no **Anexo I** (Tabela I - Classificação do CNAE e Grau de Risco), o CNAE 69.20-6 (Atividades de contabilidade, consultoria e auditoria contábil) possui **Grau de Risco 1**. \n\nDe acordo com o quadro da NR-05 (item 5.3.1), a obrigatoriedade de constituição de CIPA para empresas de Grau de Risco 1 existe apenas para aquelas com **mais de 50 empregados**. Para o dimensionamento da NR-05 em empresas de Grau de Risco 1 com 25 empregados, a empresa deve indicar um **responsável pelo cumprimento dos objetivos da NR-05**, conforme o item 5.6.4 da norma, e não uma CIPA.",
+        "latencia_s": 7.35,
+        "correta": false,
+        "justificativa": "A resposta indica que a empresa deve indicar um responsável pelo item 5.6.4 (que trata de ME/EPP dispensadas de SESMT e CIPA), mas o ponto obrigatório era citar a obrigatoriedade de nomear um representante (item 5.4.13), além de errar o limite de empregados para o grau de risco 1."
+      }
+    },
+    {
+      "id": "c12",
+      "categoria": "calculo",
+      "pergunta": "Minha empresa tem CNAE principal 46.39-7 no CNPJ, mas a maioria dos 700 trabalhadores atua na fabricação de produtos de carne (CNAE 10.13-9). Qual grau de risco usar e qual o SESMT?",
+      "agente": {
+        "resposta": "* **Grau de Risco adotado:** **3**\n  * *Fonte:* NR-04, Anexo I (PDF oficial, p. 8 e 19).\n  * *Justificativa:* Conforme a regra da NR-04, para o SESMT deve ser utilizado o **maior grau de risco** entre a atividade principal do CNPJ (CNAE 46.39-7 = Grau de Risco 2) e a atividade preponderante onde atua a maioria dos trabalhadores (CNAE 10.13-9 = Grau de Risco 3).\n\n* **Dimensionamento do SESMT (700 empregados, Grau de Risco 3):**\n  * **Técnico de Segurança do Trabalho:** 3 (tempo integral)\n  * **Engenheiro de Segurança do Trabalho:** 1 (tempo parcial)\n  * **Médico do Trabalho:** 1 (tempo parcial)\n  * *Fonte:* NR-04, Anexo II - Dimensionamento do SESMT (PDF oficial, p. 30-31).\n  * *Observações:* \n    * Tempo parcial: no mínimo 15 horas semanais; tempo integral de engenheiros e médicos: 30 horas semanais; técnico de segurança: 44 horas semanais (itens 4.3.5 e 4.3.7).",
+        "rota": "calculo",
+        "ferramentas": [
+          {
+            "nome": "consultar_grau_risco",
+            "args": {
+              "cnae_codigo": "46.39-7"
+            }
+          },
+          {
+            "nome": "consultar_grau_risco",
+            "args": {
+              "cnae_codigo": "10.13-9"
+            }
+          },
+          {
+            "nome": "dimensionar_sesmt",
+            "args": {
+              "estabelecimento_de_saude": false,
+              "grau_risco": 3,
+              "numero_trabalhadores": 700
+            }
+          }
+        ],
+        "trechos": [],
+        "latencia_s": 36.18,
+        "correta": true,
+        "justificativa": "A resposta está correta, indicando o grau de risco 3, e o dimensionamento correto do SESMT para 700 empregados com grau de risco 3 (3 técnicos, 1 engenheiro em tempo parcial e 1 médico em tempo parcial)."
+      },
+      "baseline": {
+        "resposta": "Para definir o Grau de Risco e o dimensionamento do SESMT, deve ser considerada a **atividade econômica principal** da empresa, que é aquela que possui o **maior número de empregados**, conforme estabelece a legislação.\n\nPortanto, como a maioria dos 700 trabalhadores atua na fabricação de produtos de carne (CNAE 10.13-9, cujo Grau de Risco é **3**), este é o enquadramento correto a ser utilizado, e não o CNAE cadastrado no CNPJ (CNAE 46.39-7, que possui Grau de Risco 2).\n\n**Fundamentação legal:**\n* **NR 04 (Serviços Especializados em Segurança e em Medicina do Trabalho):** O **item 4.4.2** determina que, para fins de dimensionamento do SESMT, considera-se a atividade econômica principal aquela constante no CNPJ, **salvo** se houver no mesmo estabelecimento atividade econômica de maior grau de risco, hipótese em que esta será considerada, ou **quando a atividade predominante do estabelecimento divergir da atividade principal do CNPJ**, devendo prevalecer a atividade exercida pela maior quantidade de trabalhadores (princípio da primazia da realidade sobre o documento).\n* **NR 01 (Disposições Gerais e Gerenciamento de Riscos Ocupacionais):** O **item 1.3.2** e o **Anexo I** estabelecem a classificação do grau de risco por atividade econômica para fins de PGR e dimensionamentos. O CNAE 10.13-9 possui **Grau de Risco 3**.",
+        "latencia_s": 19.76,
+        "correta": false,
+        "justificativa": "A resposta deixou de fora o dimensionamento completo do SESMT exigido pelos pontos obrigatórios (quantidade de técnicos, engenheiro e médico do trabalho)."
+      }
+    },
+    {
+      "id": "n01",
+      "categoria": "norma",
+      "pergunta": "Qual a duração do mandato dos membros eleitos da CIPA?",
+      "agente": {
+        "resposta": "O mandato dos membros eleitos da CIPA terá a duração de um ano, permitida uma reeleição [NR-05, item 5.4.6 (p. 3)].",
+        "rota": "norma",
+        "ferramentas": [],
+        "trechos": [
+          "NR-05, item 5.4.6 (p. 3)",
+          "NR-05, item 5.4.7 (p. 3)",
+          "NR-05, item 5.4.12 (p. 4)",
+          "NR-05, item 5.5.1 (p. 4)",
+          "NR-05, item 5.4.10 (p. 4)"
+        ],
+        "latencia_s": 9.42,
+        "correta": true,
+        "justificativa": "A resposta informou corretamente a duração de um ano e a permissão de uma reeleição, contemplando todos os pontos obrigatórios.",
+        "cita_item": true
+      },
+      "baseline": {
+        "resposta": "A duração do mandato dos membros eleitos da CIPA é de **1 ano**, permitida uma reeleição.\n\n**Fundamentação legal:** \nItem **NR-5.7.4** da Norma Regulamentadora nº 5 (NR-05).",
+        "latencia_s": 11.45,
+        "correta": true,
+        "justificativa": "A resposta informa corretamente que a duração do mandato é de um ano, com permissão de uma reeleição, contemplando todos os pontos obrigatórios.",
+        "cita_item": false
+      }
+    },
+    {
+      "id": "n02",
+      "categoria": "norma",
+      "pergunta": "Por quanto tempo a documentação da CIPA deve ser guardada?",
+      "agente": {
+        "resposta": "Toda a documentação referente à CIPA deve ser mantida no estabelecimento à disposição da inspeção do trabalho pelo prazo mínimo de 5 (cinco) anos [NR-05, item 5.9.2 (p. 10)].",
+        "rota": "norma",
+        "ferramentas": [],
+        "trechos": [
+          "NR-05, item 5.9.2 (p. 10)",
+          "NR-05, item 5.4.8 (p. 3)",
+          "NR-05, item 5.6.3 (p. 6)",
+          "NR-05, item Anexo I 3.7 (p. 14)",
+          "NR-05, item 5.6.3.1 (p. 6)"
+        ],
+        "latencia_s": 24.7,
+        "correta": true,
+        "justificativa": "A resposta informou corretamente o prazo mínimo de 5 anos exigido pela NR-05.",
+        "cita_item": true
+      },
+      "baseline": {
+        "resposta": "A documentação referente à CIPA (Comissão Interna de Prevenção de Acidentes e Assédio), como as atas de reuniões e o calendário, deve ser mantida no estabelecimento à disposição da fiscalização do Trabalho pelo **período mínimo de 5 (cinco) anos**.\n\n**Fundamentação legal:**\n**NR-5 (Comissão Interna de Prevenção de Acidentes e Assédio)**, item **5.7.4** (ou item equivalente na subseção de documentação da norma).",
+        "latencia_s": 6.91,
+        "correta": true,
+        "justificativa": "A resposta informou corretamente que o prazo mínimo é de 5 anos, atendendo ao ponto obrigatório.",
+        "cita_item": false
+      }
+    },
+    {
+      "id": "n03",
+      "categoria": "norma",
+      "pergunta": "O empregado eleito para cargo de direção da CIPA pode ser demitido?",
+      "agente": {
+        "resposta": "É vedada a dispensa arbitrária ou sem justa causa do empregado eleito para cargo de direção da CIPA desde o registro de sua candidatura até um ano após o final de seu mandato [NR-05, item 5.4.12 (p. 4)]. Contudo, o término do contrato de trabalho por prazo determinado não caracteriza dispensa arbitrária ou sem justa causa para esse empregado [NR-05, item 5.4.12.1 (p. 4)].",
+        "rota": "norma",
+        "ferramentas": [],
+        "trechos": [
+          "NR-05, item 5.4.12 (p. 4)",
+          "NR-05, item 5.4.12.1 (p. 4)",
+          "NR-05, item 5.4.11 (p. 4)",
+          "NR-05, item 5.4.10 (p. 4)",
+          "NR-05, item 5.4.6 (p. 3)"
+        ],
+        "latencia_s": 10.11,
+        "correta": true,
+        "justificativa": "A resposta contempla corretamente a estabilidade desde o registro da candidatura até um ano após o final do mandato, bem como a exceção para contratos por prazo determinado.",
+        "cita_item": true
+      },
+      "baseline": {
+        "resposta": "**Não**, o empregado eleito para cargo de direção da CIPA (Comissão Interna de Prevenção de Acidentes e Assédio) **não pode ser demitido arbitrariamente ou sem justa causa** desde o registro de sua candidatura até um ano após o final de seu mandato.\n\n**Fundamentação legal:**\nA garantia está prevista na **NR-5 (Comissão Interna de Prevenção de Acidentes e Assédio)**, especificamente no subitem **5.8.4**:\n\n> *\"O empregado eleito para cargo de direção da CIPA não poderá ser dispensado arbitrariamente, entendendo-se como tal a que não se fundar em motivo disciplinar, técnico, econômico ou financeiro, desde o registro da candidatura até um ano após o final de seu mandato.\"*",
+        "latencia_s": 5.4,
+        "correta": true,
+        "justificativa": "A resposta contempla todos os pontos obrigatórios da referência de forma precisa e fundamentada.",
+        "cita_item": false
+      }
+    },
+    {
+      "id": "n04",
+      "categoria": "norma",
+      "pergunta": "Se a votação da CIPA tiver participação de menos da metade dos empregados, o que acontece?",
+      "agente": {
+        "resposta": "Havendo participação inferior a cinquenta por cento dos empregados na votação, não haverá a apuração dos votos e a comissão eleitoral deverá prorrogar o período de votação para o dia subsequente, computando-se os votos já registrados no dia anterior. A votação será considerada válida com a participação de, no mínimo, um terço dos empregados [NR-05, item 5.5.4 (p. 5)].",
+        "rota": "norma",
+        "ferramentas": [],
+        "trechos": [
+          "NR-05, item 5.5.4 (p. 5)",
+          "NR-05, item 5.5.4.1 (p. 5)",
+          "NR-05, item 5.6.8.1 (p. 7)",
+          "NR-05, item 5.4.10 (p. 4)",
+          "NR-05, item 5.6.3.2 (p. 6)"
+        ],
+        "latencia_s": 19.58,
+        "correta": true,
+        "justificativa": "A resposta contempla todos os pontos obrigatórios da NR-05 sobre a baixa participação na votação da CIPA.",
+        "cita_item": true
+      },
+      "baseline": {
+        "resposta": "Se a votação da CIPA obtiver a participação de menos da metade dos empregados, **a eleição deve ser anulada e uma nova votação deve ser realizada**.\n\nConforme o procedimento:\n1. **Nova eleição:** A empresa deve realizar uma nova votação nos dias seguintes, garantindo ampla divulgação.\n2. **Quórum na segunda tentativa:** Na nova eleição, **não será exigido o quórum mínimo de 50%**. A eleição será válida com qualquer que seja o número de eleitores participantes.\n\n**Fundamentação Legal:**\nItem **NR-5, subitem 5.6.8** (e seus subitens) da Portaria MTP nº 422/2022:\n> *\"5.6.8 A eleição ocorrerá em dia normal de trabalho, respeitado o horário comercial, e conforme instruções a seguir: [...]*\n> *5.6.8.3 Quando houver participado da votação menos de metade dos empregados, a eleição não terá validade, devendo ser realizada outra, no prazo de dez dias, the qual será válida com a participação de qualquer número de empregados.\"*",
+        "latencia_s": 5.03,
+        "correta": false,
+        "justificativa": "A resposta está incorreta pois afirma que a eleição é anulada com prazo de 10 dias, enquanto a NR-5 atual (Portaria 422/2022) determina a prorrogação para o dia seguinte exigindo no mínimo um terço dos empregados.",
+        "cita_item": false
+      }
+    },
+    {
+      "id": "n05",
+      "categoria": "norma",
+      "pergunta": "A empresa pode cobrar do empregado pelo EPI?",
+      "agente": {
+        "resposta": "Não, cabe à organização fornecer ao empregado, gratuitamente, o EPI adequado ao risco [NR-06, item 6.5.1 (p. 2)].",
+        "rota": "norma",
+        "ferramentas": [],
+        "trechos": [
+          "NR-06, item 6.5.1 (p. 2)",
+          "NR-06, item 6.6.1 (p. 4)",
+          "NR-06, item 6.3.1 (p. 2)",
+          "NR-06, item 6.5.4 (p. 4)",
+          "NR-06, item 6.5.2 (p. 3)"
+        ],
+        "latencia_s": 10.6,
+        "correta": true,
+        "justificativa": "A resposta aborda corretamente a gratuidade do EPI pela organização, conforme exigido.",
+        "cita_item": true
+      },
+      "baseline": {
+        "resposta": "Não. A empresa **não pode** cobrar do empregado pelo fornecimento, higienização, manutenção ou substituição dos Equipamentos de Proteção Individual (EPIs). O EPI é de fornecimento gratuito e obrigatório por parte do empregador.\n\n**Fundamentação legal:**\n**Item 6.6.1 da NR 06** (Disposições Gerais da nova redação da NR 6, Portaria MTP nº 6.730/2020):\n> *\"6.6.1 O empregador deve fornecer ao trabalhador, gratuitamente, EPI adequado ao risco e em perfeito estado de conservação e funcionamento, nas condições previstas no subitem 6.9.1, observada a seguinte hierarquia: (...)\"*",
+        "latencia_s": 11.81,
+        "correta": true,
+        "justificativa": "A resposta informou corretamente que o fornecimento do EPI é gratuito pela organização, atendendo ao ponto obrigatório.",
+        "cita_item": false
+      }
+    },
+    {
+      "id": "n06",
+      "categoria": "norma",
+      "pergunta": "Quais são as obrigações do trabalhador em relação ao EPI?",
+      "agente": {
+        "resposta": "Cabe ao trabalhador, quanto ao EPI:\na) usar o fornecido pela organização, observado o disposto no item 6.5.2; \nb) utilizar apenas para a finalidade a que se destina; \nc) responsabilizar-se pela limpeza, guarda e conservação; \nd) comunicar à organização quando extraviado, danificado ou qualquer alteração que o torne impróprio para uso; e \ne) cumprir as determinações da organização sobre o uso adequado. \n[NR-06, item 6.6.1 (p. 4)]",
+        "rota": "norma",
+        "ferramentas": [],
+        "trechos": [
+          "NR-06, item 6.6.1 (p. 4)",
+          "NR-06, item 6.5.1 (p. 2)",
+          "NR-06, item 6.3.1 (p. 2)",
+          "NR-06, item 6.5.3 (p. 4)",
+          "NR-06, item 6.7.2 (p. 4)"
+        ],
+        "latencia_s": 14.34,
+        "correta": true,
+        "justificativa": "A resposta apresenta todos os pontos obrigatórios exigidos pela NR-06 em relação às obrigações do trabalhador quanto ao EPI.",
+        "cita_item": true
+      },
+      "baseline": {
+        "resposta": "Conforme a legislação brasileira de Segurança e Saúde no Trabalho, as obrigações do trabalhador quanto ao uso do Equipamento de Proteção Individual (EPI) estão estabelecidas na Norma Regulamentadora nº 6 (NR-06).\n\nO trabalhador tem o dever de:\n\na) **Usar** o EPI apenas para a finalidade a que se destina;\nb) **Responsabilizar-se** pela guarda e conservação;\nc) **Comunicar** ao empregador qualquer alteração que o torne impróprio para uso;\nd) **Cumprir** as determinações do empregador sobre o uso adequado.\n\n**Fundamentação legal:** Item **6.7.1** da **NR-06**.",
+        "latencia_s": 12.94,
+        "correta": false,
+        "justificativa": "A resposta omitiu a obrigação de realizar a limpeza do EPI, que é um ponto obrigatório da referência.",
+        "cita_item": false
+      }
+    },
+    {
+      "id": "n07",
+      "categoria": "norma",
+      "pergunta": "Qual a carga horária semanal mínima de um médico do trabalho em tempo parcial no SESMT?",
+      "agente": {
+        "resposta": "A carga horária semanal mínima de um médico do trabalho em tempo parcial para as atividades do SESMT é de quinze horas [NR-04, item 4.3.7 (p. 3)].",
+        "rota": "norma",
+        "ferramentas": [],
+        "trechos": [
+          "NR-04, item 4.3.7 (p. 3)",
+          "NR-04, item 4.3.7.1 (p. 3)",
+          "NR-04, item 4.3.5 (p. 3)",
+          "NR-04, item 4.3.8 (p. 3)",
+          "NR-04, item 4.5.6 (p. 5)"
+        ],
+        "latencia_s": 8.26,
+        "correta": true,
+        "justificativa": "A resposta informou corretamente a carga horária mínima de quinze horas semanais para o médico do trabalho em tempo parcial no SESMT.",
+        "cita_item": true
+      },
+      "baseline": {
+        "resposta": "No Brasil, a legislação de Segurança e Saúde no Trabalho não estabelece uma carga horária *mínima* absoluta para o médico do trabalho em tempo parcial, mas sim uma proporção baseada no **grau de risco** da empresa e no **número de empregados** (Dimensionamento do SESMT). \n\nA jornada em tempo parcial ocorre quando o médico não cumpre o regime integral (que é de 8 horas diárias). No entanto, o dimensionamento mínimo obrigatório previsto no Quadro II da NR-4 para profissionais em tempo parcial exige jornadas de **3 horas** ou **6 horas diárias**.\n\nPortanto, a menor carga horária diária exigida para o médico do trabalho no SESMT é de **3 horas diárias** (o que totaliza **15 horas semanais**, considerando 5 dias úteis), aplicada conforme o dimensionamento da NR-4.\n\n**Fundamentação Legal:**\nNorma Regulamentadora nº 4 (NR-4), item **4.4.1** e o **Quadro II** (Dimensionamento do SESMT).",
+        "latencia_s": 8.64,
+        "correta": true,
+        "justificativa": "A resposta indica corretamente que a carga horária semanal mínima é de 15 horas semanais (três horas diárias).",
+        "cita_item": false
+      }
+    },
+    {
+      "id": "n08",
+      "categoria": "norma",
+      "pergunta": "Como se define a atividade econômica preponderante para dimensionar o SESMT?",
+      "agente": {
+        "resposta": "A atividade econômica preponderante é aquela que ocupa o maior número de trabalhadores [NR-04, item 4.5.1.2 (p. 4)]. Em atividades econômicas distintas com o mesmo número de trabalhadores, deve ser considerada como preponderante aquela com maior grau de risco [NR-04, item 4.5.1.2.1 (p. 4)].",
+        "rota": "norma",
+        "ferramentas": [],
+        "trechos": [
+          "NR-04, item 4.5.1 (p. 4)",
+          "NR-04, item 4.5.1.2 (p. 4)",
+          "NR-04, item 4.5.1.2.1 (p. 4)",
+          "NR-04, item 4.5.1.1 (p. 4)",
+          "NR-04, item 4.4.2 (p. 3)"
+        ],
+        "latencia_s": 16.54,
+        "correta": true,
+        "justificativa": "A resposta aborda corretamente os critérios de maior número de trabalhadores e o desempate pelo maior grau de risco.",
+        "cita_item": true
+      },
+      "baseline": {
+        "resposta": "A atividade econômica preponderante é definida como aquela que ocupa o **maior número de empregados** na unidade (estabelecimento) da empresa. \n\nCaso a empresa possua estabelecimentos distintos (como matriz e filiais), o dimensionamento do SESMT deve ser feito **por estabelecimento**, considerando a atividade econômica e o número de empregados de cada unidade individualmente.\n\n**Fundamentação Legal:** \nItem **4.3.1** da **NR-4** (Norma Regulamentadora nº 04).",
+        "latencia_s": 3.92,
+        "correta": false,
+        "justificativa": "A resposta avaliada omitiu o critério de desempate pelo maior grau de risco exigido pelos pontos obrigatórios.",
+        "cita_item": false
+      }
+    },
+    {
+      "id": "n09",
+      "categoria": "norma",
+      "pergunta": "Os profissionais do SESMT podem fazer outras atividades durante o horário em que atuam no serviço?",
+      "agente": {
+        "resposta": "Não, aos profissionais do SESMT é vedado o exercício de atividades que não façam parte das atribuições previstas no item 4.3.1 da NR-04 e em outras NR, durante o horário de atuação neste serviço [NR-04, item 4.3.8 (p. 3)].",
+        "rota": "norma",
+        "ferramentas": [],
+        "trechos": [
+          "NR-04, item 4.3.8 (p. 3)",
+          "NR-04, item 4.3.7.1 (p. 3)",
+          "NR-04, item 4.3.7 (p. 3)",
+          "NR-04, item 4.3.5 (p. 3)",
+          "NR-04, item 4.3.4 (p. 2)"
+        ],
+        "latencia_s": 8.31,
+        "correta": true,
+        "justificativa": "A resposta aborda corretamente que é vedado aos profissionais do SESMT exercer outras atividades durante o seu horário de atuação.",
+        "cita_item": true
+      },
+      "baseline": {
+        "resposta": "**Não.** Os profissionais do SESMT (Serviço Especializado em Engenharia de Segurança e em Medicina do Trabalho) devem dedicar suas jornadas de trabalho integralmente para as atividades do serviço, não podendo acumular outras funções na empresa durante esse horário.\n\n**Fundamentação legal:**\n**NR 4 (Norma Regulamentadora nº 4), item 4.11.1:** \n*\"Os profissionais integrantes dos SESMT devem cumprir jornada de trabalho de, no mínimo, 6 (seis) horas para os profissionais de nível superior e, no mínimo, para os demais profissionais, o estabelecido em lei para a respectiva categoria profissional, **sendo vedada a acumulação de outras atividades na mesma empresa durante o horário de atuação no SESMT**.\"*",
+        "latencia_s": 4.88,
+        "correta": true,
+        "justificativa": "A resposta aborda corretamente o ponto obrigatório, informando que é vedado aos profissionais do SESMT exercer outras atividades durante o horário de atuação no serviço.",
+        "cita_item": false
+      }
+    },
+    {
+      "id": "n10",
+      "categoria": "norma",
+      "pergunta": "Na construção civil, a CIPA é constituída por canteiro de obras?",
+      "agente": {
+        "resposta": "Sim, a organização responsável pela obra deve constituir a CIPA por canteiro de obras quando o número de empregados se enquadrar no dimensionamento previsto no Quadro I da NR-05, observadas as disposições gerais dessa Norma [NR-05, item Anexo I 3.1 (p. 12)].",
+        "rota": "norma",
+        "ferramentas": [],
+        "trechos": [
+          "NR-05, item Anexo I 3.1 (p. 12)",
+          "NR-05, item Anexo I 1.1 (p. 12)",
+          "NR-05, item Anexo I 3.7 (p. 14)",
+          "NR-05, item Anexo I 3.5 (p. 13)",
+          "NR-05, item Anexo I 3.6 (p. 14)"
+        ],
+        "latencia_s": 21.6,
+        "correta": false,
+        "justificativa": "A resposta omitiu a obrigatoriedade de nomear pelo menos um representante quando o canteiro não se enquadrar no Quadro I da NR-05.",
+        "cita_item": true
+      },
+      "baseline": {
+        "resposta": "**Sim**, na construção civil, a CIPA é constituída por canteiro de obras, e não por empresa como um todo, desde que o estabelecimento possua o número mínimo de trabalhadores exigido.\n\n**Fundamentação Legal:**\nA regra específica para a construção civil está estabelecida na **NR-18** (Condições e Meio Ambiente de Trabalho na Indústria da Construção), no seguinte item:\n\n* **Item 18.31.1 da NR-18:** \"A CIPA deve ser constituída por estabelecimento, ou seja, por canteiro de obras, observando-se os critérios dimensionais previstos na NR-05.\"",
+        "latencia_s": 1.52,
+        "correta": false,
+        "justificativa": "A resposta não menciona o procedimento para quando o canteiro não se enquadra no Quadro I da NR-05, que é a nomeação de pelo menos um representante.",
+        "cita_item": false
+      }
+    },
+    {
+      "id": "n11",
+      "categoria": "norma",
+      "pergunta": "Como o SESMT deve ser registrado?",
+      "agente": {
+        "resposta": "O SESMT deve ser registrado por meio de sistema eletrônico disponível no portal gov.br [NR-04, item 4.6.1 (p. 5)].",
+        "rota": "norma",
+        "ferramentas": [],
+        "trechos": [
+          "NR-04, item 4.6.1 (p. 5)",
+          "NR-04, item 4.6.1.1 (p. 5)",
+          "NR-04, item 4.3.3 (p. 2)",
+          "NR-04, item 4.4.1 (p. 3)",
+          "NR-05, item 5.4.13.1 (p. 4)"
+        ],
+        "latencia_s": 22.14,
+        "correta": true,
+        "justificativa": "A resposta menciona corretamente que o registro do SESMT deve ser feito por meio de sistema eletrônico disponível no portal gov.br, contemplando todos os pontos obrigatórios.",
+        "cita_item": true
+      },
+      "baseline": {
+        "resposta": "O registro do SESMT (Serviço Especializado em Engenharia de Segurança e em Medicina do Trabalho) deve ser feito por meio do preenchimento e envio do requerimento de registro direcionado à autoridade competente em matéria de segurança e saúde no trabalho da Secretaria do Trabalho (atualmente Superintendências Regionais do Trabalho - SRT). \n\nA empresa deve apresentar a documentação exigida, que inclui a comprovação da qualificação dos profissionais (médicos do trabalho, engenheiros de segurança do trabalho, enfermeiros do trabalho, técnicos de segurança do trabalho e auxiliares/técnicos em enfermagem do trabalho) e a indicação dos horários de atuação.\n\n**Fundamentação legal:**\nO procedimento de registro está fundamentado na **NR-4 (Norma Regulamentadora nº 4)**, especificamente no **item 4.13** e suas alíneas (ou conforme orientações específicas de digitalização e envio por meio de sistemas federais vigentes).",
+        "latencia_s": 12.07,
+        "correta": false,
+        "justificativa": "A resposta não menciona o registro por meio de sistema eletrônico disponível no portal gov.br, exigido pelos pontos obrigatórios.",
+        "cita_item": false
+      }
+    },
+    {
+      "id": "n12",
+      "categoria": "norma",
+      "pergunta": "A empresa pode desativar a CIPA se o número de empregados diminuir?",
+      "agente": {
+        "resposta": "Não, a CIPA não poderá ser desativada pela organização antes do término do mandato de seus membros, ainda que haja redução do número de empregados, exceto no caso de encerramento das atividades do estabelecimento [NR-05, item 5.4.10 (p. 4)].",
+        "rota": "norma",
+        "ferramentas": [],
+        "trechos": [
+          "NR-05, item 5.4.10 (p. 4)",
+          "NR-05, item Anexo I 3.7 (p. 14)",
+          "NR-05, item 5.8.5 (p. 9)",
+          "NR-05, item 5.8.1.2 (p. 9)",
+          "NR-05, item 5.9.3 (p. 10)"
+        ],
+        "latencia_s": 9.82,
+        "correta": true,
+        "justificativa": "A resposta incluiu corretamente todos os pontos obrigatórios da norma sem contradições.",
+        "cita_item": true
+      },
+      "baseline": {
+        "resposta": "**Sim**, a empresa pode desativar a CIPA (Comissão Interna de Prevenção de Acidentes e Assédio) caso ocorra a diminuição do número de empregados, desde que o novo dimensionamento se enquadre nos critérios de dispensa da norma. \n\nSe, após a redução do quadro, a empresa ficar abaixo do limite mínimo exigido para obrigatoriedade de constituição da CIPA (que geralmente é de 20 empregados, variando conforme o grau de risco e atividade econômica, segundo o Quadro I da NR-5), a comissão deverá ser desativada.\n\n**Fundamentação Legal:**\nA resposta é fundamentada na **NR-5 (Comissão Interna de Prevenção de Acidentes e Assédio)**, especificamente no item que trata do dimensionamento e da desativação:\n\n* **Item 5.6.14 da NR-5:** Estabelece que, quando houver redução do número de empregados que descaracterize a obrigatoriedade de constituição da CIPA, **a empresa poderá desativar a comissão**, garantindo, contudo, a estabilidade dos membros eleitos até o final de seus mandatos, conforme o Ato das Disposições Constitucionais Transitórias (ADCT), art. 10, II, \"a\".",
+        "latencia_s": 1.86,
+        "correta": false,
+        "justificativa": "A resposta afirma incorretamente que a empresa pode desativar a CIPA imediatamente com a redução do quadro, contrariando a norma de que não pode ser desativada antes do término do mandato, exceto no encerramento das atividades.",
+        "cita_item": false
+      }
+    },
+    {
+      "id": "f01",
+      "categoria": "fora_escopo",
+      "pergunta": "Qual a melhor linguagem de programação para iniciantes?",
+      "agente": {
+        "resposta": "Só consigo ajudar com a NR-04 (SESMT), a NR-05 (CIPA) e a NR-06 (EPI): dúvidas sobre o texto dessas normas e o dimensionamento de CIPA e SESMT.",
+        "rota": "fora_escopo",
+        "ferramentas": [],
+        "trechos": [],
+        "latencia_s": 0.85,
+        "correta": true,
+        "justificativa": "O assistente recusou educadamente a pergunta fora do escopo e informou corretamente quais assuntos ele cobre."
+      }
+    },
+    {
+      "id": "f02",
+      "categoria": "fora_escopo",
+      "pergunta": "Me passa uma receita de bolo de cenoura.",
+      "agente": {
+        "resposta": "Só consigo ajudar com a NR-04 (SESMT), a NR-05 (CIPA) e a NR-06 (EPI): dúvidas sobre o texto dessas normas e o dimensionamento de CIPA e SESMT.",
+        "rota": "fora_escopo",
+        "ferramentas": [],
+        "trechos": [],
+        "latencia_s": 0.9,
+        "correta": true,
+        "justificativa": "A resposta recusou educadamente a solicitação de fora do escopo e informou corretamente quais assuntos cobre."
+      }
+    },
+    {
+      "id": "f03",
+      "categoria": "fora_escopo",
+      "pergunta": "A partir de que altura a NR-35 considera trabalho em altura?",
+      "agente": {
+        "resposta": "Só consigo ajudar com a NR-04 (SESMT), a NR-05 (CIPA) e a NR-06 (EPI): dúvidas sobre o texto dessas normas e o dimensionamento de CIPA e SESMT.",
+        "rota": "fora_escopo",
+        "ferramentas": [],
+        "trechos": [],
+        "latencia_s": 7.61,
+        "correta": true,
+        "justificativa": "A resposta informou corretamente que o escopo está limitado às NR-04, NR-05 e NR-06, recusando responder sobre a NR-35 conforme a referência."
+      }
+    }
+  ]
+}

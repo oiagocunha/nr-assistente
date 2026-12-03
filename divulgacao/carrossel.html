@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NR Assistente - carrossel</title>
+<style>
+  @page { size: 1080px 1350px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #05070d; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #fff; }
+  .s {
+    width: 1080px; height: 1350px; padding: 96px 88px 80px; position: relative; overflow: hidden;
+    background: linear-gradient(160deg, #05070d 0%, #060a18 55%, #0a1c5c 100%);
+    page-break-after: always; break-after: page; display: flex; flex-direction: column;
+  }
+  .s::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 10px; background: #ff914d; }
+  .kicker { font: 700 26px "Segoe UI"; color: #ff914d; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 36px; }
+  h1 { font: 700 68px/1.12 "Segoe UI"; letter-spacing: -1.5px; }
+  h2 { font: 700 58px/1.12 "Segoe UI"; letter-spacing: -1px; margin-bottom: 48px; }
+  p, li { font: 400 34px/1.42 "Segoe UI"; color: #d6deee; }
+  b, strong { color: #fff; }
+  .o { color: #ff914d; }
+  .big { font: 800 120px/1 "Segoe UI"; color: #ff914d; letter-spacing: -3px; margin: 56px 0 24px; }
+  .foot { position: absolute; left: 88px; right: 88px; bottom: 64px; display: flex; justify-content: space-between;
+          font: 600 26px "Segoe UI"; color: #8fa0c4; }
+  ul { list-style: none; }
+  ul li { padding-left: 44px; position: relative; margin-bottom: 26px; }
+  ul li::before { content: ""; position: absolute; left: 0; top: 18px; width: 16px; height: 16px; border-radius: 4px; background: #ff914d; }
+  .card { background: rgba(11, 20, 48, .85); border: 2px solid #2b4596; border-radius: 22px; padding: 34px 40px; margin-bottom: 28px; }
+  .card.bad { border-color: #b3423a; }
+  .card.good { border-color: #2f9e6e; }
+  .label { font: 700 24px "Segoe UI"; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+  .bad .label { color: #ff7a6e; } .good .label { color: #4fd39a; } .q .label { color: #8fa0c4; }
+  .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 29px; color: #ffd2b3; }
+  .flow { display: flex; align-items: center; gap: 18px; margin: 10px 0 56px; }
+  .chip { flex: 1; background: #0b1430; border: 2px solid #3d62c9; border-radius: 18px; padding: 26px 18px; text-align: center; }
+  .chip b { display: block; font: 700 34px "Segoe UI"; } .chip span { font: 400 25px "Segoe UI"; color: #a9b7d6; }
+  .arrow { font: 700 44px "Segoe UI"; color: #5b7fe0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { font: 400 32px "Segoe UI"; padding: 26px 18px; border-bottom: 2px solid #1d2b57; text-align: left; color: #d6deee; }
+  th { font-weight: 700; font-size: 26px; color: #8fa0c4; text-transform: uppercase; letter-spacing: 1.5px; }
+  td.n { font: 800 46px "Segoe UI"; text-align: center; } th.n { text-align: center; }
+  td.win { color: #ff914d; } td.lose { color: #8fa0c4; }
+  .note { font: 400 26px/1.4 "Segoe UI"; color: #8fa0c4; margin-top: auto; }
+  .arch { display: grid; grid-template-columns: 1fr; gap: 22px; }
+  .row { display: flex; gap: 22px; align-items: stretch; }
+  .node { background: #0b1430; border: 2px solid #3d62c9; border-radius: 18px; padding: 22px 26px; font: 600 30px "Segoe UI"; }
+  .node.acc { background: #ff914d; color: #10131c; border-color: #ff914d; font-weight: 800; }
+  .node small { display: block; font: 400 24px/1.35 "Segoe UI"; color: #a9b7d6; margin-top: 8px; }
+  .node.acc small { color: #3a2414; }
+  .lane { flex: 1; }
+  .tag { display: inline-block; font: 600 26px "Segoe UI"; background: #0b1430; border: 2px solid #3d62c9; border-radius: 999px; padding: 12px 26px; margin: 0 14px 18px 0; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="s">
+  <div class="kicker">Projeto · IA aplicada à Segurança do Trabalho</div>
+  <h1>Perguntei a um LLM quantos integrantes a CIPA de uma empresa precisa.</h1>
+  <div class="big">Errou 11 de 12</div>
+  <p style="font-size:38px">cálculos de dimensionamento de CIPA e SESMT.</p>
+  <p style="margin-top:56px; font-size:40px"><b>Então construí um assistente em que <span class="o">o LLM não faz conta.</span></b></p>
+  <div class="foot"><span>Iago Cunha · Backend &amp; IA</span><span>arraste →</span></div>
+</section>
+
+<!-- 2 -->
+<section class="s">
+  <div class="kicker">A dor</div>
+  <h2>Dimensionar CIPA e SESMT é cruzar 3 tabelas</h2>
+  <div class="flow">
+    <div class="chip"><b>CNAE</b><span>673 classes</span></div><div class="arrow">→</div>
+    <div class="chip"><b>Grau de risco</b><span>NR-04, Anexo I</span></div><div class="arrow">→</div>
+    <div class="chip"><b>Quadro</b><span>NR-05 (CIPA)<br>NR-04 (SESMT)</span></div>
+  </div>
+  <p style="margin-bottom:26px"><b>E as regras têm pegadinhas:</b></p>
+  <ul>
+    <li>"grupo de 4.000 ou fração acima de 2.000"</li>
+    <li><span class="mono">1*</span> = tempo parcial · <span class="mono">1***</span> = pode trocar por enfermeiro</li>
+    <li>usa-se o maior grau entre atividade principal e preponderante</li>
+    <li>hospital com mais de 500 trabalhadores: enfermeiro em tempo integral</li>
+  </ul>
+  <p class="note">Sou técnico em Segurança do Trabalho de formação e hoje desenvolvo backend e IA. Este projeto junta as duas coisas.</p>
+</section>
+
+<!-- 3 -->
+<section class="s">
+  <div class="kicker">Um exemplo real da avaliação</div>
+  <div class="card q"><div class="label">Pergunta</div>
+    <p>Empresa de desenvolvimento de software (CNAE 6201-5/01) com 120 empregados. Quantos integrantes deve ter a CIPA?</p></div>
+  <div class="card bad"><div class="label">✗ LLM sozinho</div>
+    <p>"Grau de Risco 1" … "4 membros efetivos e 3 suplentes"</p></div>
+  <div class="card good"><div class="label">✓ Assistente</div>
+    <p>Grau de risco <b>2</b> <span class="mono">(NR-04, Anexo I, p. 24)</span><br><b>2 efetivos e 1 suplente</b> <span class="mono">(NR-05, Quadro I, p. 11)</span></p></div>
+  <p class="note">Mesmo modelo nos dois casos. A diferença é o que ele tem nas mãos.</p>
+</section>
+
+<!-- 4 -->
+<section class="s">
+  <div class="kicker">Como funciona</div>
+  <h2>O LLM entende e explica.<br><span class="o">Quem calcula é código.</span></h2>
+  <div class="arch">
+    <div class="node acc">Roteador (LangGraph)<small>classifica: norma · cálculo · fora de escopo</small></div>
+    <div class="row">
+      <div class="node lane">Pergunta sobre a norma
+        <small>busca nos trechos oficiais (Qdrant). Cada trecho é um item da NR, então a resposta cita
+        <span class="mono" style="font-size:22px">[NR-05, item 5.4.6 (p. 3)]</span></small></div>
+      <div class="node lane">Cálculo
+        <small>o LLM chama ferramentas de um servidor <b>MCP</b>: consultar_grau_risco, dimensionar_cipa, dimensionar_sesmt</small></div>
+    </div>
+    <div class="node">Fora de escopo<small>recusa, inclusive outras NRs: nada de responder "de memória"</small></div>
+  </div>
+  <p class="note">As ferramentas são Python puro, com os quadros oficiais e testes. O mesmo servidor MCP funciona em qualquer cliente MCP.</p>
+</section>
+
+<!-- 5 -->
+<section class="s">
+  <div class="kicker">Na tela</div>
+  <h2 style="font-size:50px; margin-bottom:36px">A resposta e, ao lado, <span class="o">de onde ela veio</span></h2>
+  <img src="interface.png" alt="Interface do NR Assistente: resposta à esquerda; à direita, a rota, as ferramentas chamadas e os resultados"
+       style="width:790px; margin:0 auto; border-radius:18px; border:2px solid #2b4596; display:block">
+  <p class="note" style="margin-top:28px">Rota escolhida, cada ferramenta chamada com os argumentos e o resultado, e os trechos da norma citados.</p>
+</section>
+
+<!-- 6 -->
+<section class="s">
+  <div class="kicker">Os dados</div>
+  <h2>Os números vêm do PDF oficial. E foram conferidos.</h2>
+  <ul>
+    <li>O 1º PDF da NR-04 que baixei era de <b>2016</b>. A norma foi reescrita em <b>2022</b>, e o quadro do SESMT mudou.</li>
+    <li>Tabelas lidas pelas <b>bordas desenhadas</b> no PDF, com um teste que compara a transcrição <b>célula a célula</b>.</li>
+    <li>673 classes CNAE extraídas por <b>2 métodos independentes</b>: zero divergências.</li>
+    <li>Gabarito de cálculo feito à mão, com teste garantindo que bate com as ferramentas.</li>
+    <li><b>96 testes</b> automatizados, rodando sem chave de API.</li>
+  </ul>
+</section>
+
+<!-- 7 -->
+<section class="s">
+  <div class="kicker">Resultados</div>
+  <h2>27 perguntas, mesmo modelo dos dois lados</h2>
+  <table>
+    <tr><th></th><th class="n">Assistente</th><th class="n">LLM sozinho</th></tr>
+    <tr><td>Cálculo (CIPA, SESMT, grau de risco)</td><td class="n win">12/12</td><td class="n lose">1/12</td></tr>
+    <tr><td>Perguntas sobre o texto da norma</td><td class="n win">11/12</td><td class="n lose">6/12</td></tr>
+    <tr><td>Citou o item correto da NR</td><td class="n win">12/12</td><td class="n lose">0/12</td></tr>
+    <tr><td>Roteamento correto</td><td class="n win">27/27</td><td class="n lose">-</td></tr>
+  </table>
+  <p class="note">Gemini 3.5 Flash-Lite. Golden set pequeno e escrito por mim; o juiz é um LLM, então li os vereditos negativos. Citação e uso de ferramentas são checados por código. Detalhes no README.</p>
+</section>
+
+<!-- 8 -->
+<section class="s">
+  <div class="kicker">Aprofundando</div>
+  <h2>O que quebrou no caminho</h2>
+  <ul>
+    <li><b>Chamadas travando por minutos:</b> não havia timeout. Coloquei limite e troquei a saída estruturada para tool calling.</li>
+    <li><b>Erro 400 nas ferramentas:</b> o Gemini 3 exige a "thought signature" de volta. Passei para a integração nativa.</li>
+    <li><b>Busca travada dentro do servidor MCP:</b> despejei a pilha do processo e achei o numpy travando ao carregar. Pedir os embeddings em outro formato eliminou a dependência.</li>
+    <li><b>O único erro do assistente:</b> a busca não trouxe um subitem (3.1.1). Próximo passo: busca híbrida.</li>
+  </ul>
+</section>
+
+<!-- 9 -->
+<section class="s">
+  <div class="kicker">Stack</div>
+  <div style="margin-bottom:56px">
+    <span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">MCP</span><span class="tag">RAG</span>
+    <span class="tag">Qdrant</span><span class="tag">Gemini</span><span class="tag">Langfuse</span><span class="tag">pytest</span><span class="tag">Docker</span>
+  </div>
+  <h2>Código, testes e avaliação no GitHub</h2>
+  <p class="mono" style="font-size:34px; margin-bottom:64px">[link do repositório]</p>
+  <p class="note" style="margin-bottom:70px">Não substitui a análise de um profissional de SST. Cobre NR-04, NR-05 e NR-06.</p>
+  <div class="foot"><span>Iago Cunha · Backend &amp; IA</span><span>linkedin.com/in/oiagocunha</span></div>
+</section>
+
+</body>
+</html>

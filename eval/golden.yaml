@@ -1,0 +1,190 @@
+# Conjunto de referência (golden set).
+# Respostas de cálculo feitas à mão a partir dos quadros oficiais; os campos `esperado`
+# são conferidos contra as ferramentas em tests/test_golden.py.
+# Respostas de norma tiradas do texto oficial; `itens` são os itens que a resposta deve citar.
+
+- id: c01
+  categoria: calculo
+  pergunta: Uma empresa de desenvolvimento de software sob encomenda (CNAE 6201-5/01) tem 120 empregados num único estabelecimento. Quantos integrantes deve ter a CIPA?
+  referencia: CNAE 62.01-5 tem grau de risco 2. Pelo Quadro I da NR-05, faixa 101 a 120, são 2 efetivos e 1 suplente.
+  pontos: [grau de risco 2, 2 efetivos, 1 suplente]
+  esperado: {cnae: "62.01-5", grau: 2, cipa: {n: 120, efetivos: 2, suplentes: 1}}
+
+- id: c02
+  categoria: calculo
+  pergunta: Um supermercado (CNAE 47.11-3) tem 600 empregados. Qual o dimensionamento do SESMT?
+  referencia: CNAE 47.11-3 tem grau de risco 2. Pelo Anexo II da NR-04, faixa 501 a 1.000, o SESMT tem 1 técnico de segurança do trabalho e nenhum outro profissional.
+  pontos: [grau de risco 2, 1 técnico de segurança do trabalho, nenhum engenheiro/médico/enfermeiro/auxiliar exigido]
+  esperado: {cnae: "47.11-3", grau: 2, sesmt: {n: 600, totais: {tecnico_seguranca: 1}}}
+
+- id: c03
+  categoria: calculo
+  pergunta: Um hospital (CNAE 86.10-1) tem 800 trabalhadores. Como deve ser o SESMT?
+  referencia: CNAE 86.10-1 tem grau de risco 3. Faixa 501 a 1.000 do Anexo II da NR-04 - 3 técnicos de segurança, 1 engenheiro de segurança em tempo parcial e 1 médico do trabalho em tempo parcial. Por ser hospital com mais de 500 trabalhadores, também 1 enfermeiro do trabalho em tempo integral (observação A).
+  pontos: [grau de risco 3, 3 técnicos de segurança, 1 engenheiro em tempo parcial, 1 médico em tempo parcial, 1 enfermeiro do trabalho em tempo integral]
+  esperado: {cnae: "86.10-1", grau: 3, sesmt: {n: 800, saude: true, totais: {tecnico_seguranca: 3, engenheiro_seguranca: 1, medico: 1, enfermeiro: 1}}}
+
+- id: c04
+  categoria: calculo
+  pergunta: Uma construtora (CNAE 41.20-4) tem um canteiro de obras com 300 empregados. Quantos integrantes deve ter a CIPA desse canteiro?
+  referencia: CNAE 41.20-4 tem grau de risco 3. Pelo Quadro I da NR-05, faixa 141 a 300, são 4 efetivos e 2 suplentes.
+  pontos: [grau de risco 3, 4 efetivos, 2 suplentes]
+  esperado: {cnae: "41.20-4", grau: 3, cipa: {n: 300, efetivos: 4, suplentes: 2}}
+
+- id: c05
+  categoria: calculo
+  pergunta: Um estabelecimento de grau de risco 4 tem 45 empregados. Ele precisa de SESMT? E quantos integrantes na CIPA?
+  referencia: Não precisa de SESMT próprio, pois o Anexo II da NR-04 começa em 50 trabalhadores para grau 4. A CIPA, pela faixa 30 a 50 do Quadro I da NR-05, tem 2 efetivos e 1 suplente.
+  pontos: [SESMT não exigido, 2 efetivos, 1 suplente]
+  esperado: {grau: 4, cipa: {n: 45, efetivos: 2, suplentes: 1}, sesmt: {n: 45, totais: {}}}
+
+- id: c06
+  categoria: calculo
+  pergunta: Quais profissionais o SESMT deve ter num estabelecimento de grau de risco 4 com 3.000 trabalhadores?
+  referencia: Faixa 2.001 a 3.500 do Anexo II da NR-04, grau 4 - 8 técnicos de segurança, 2 engenheiros de segurança, 1 auxiliar/técnico de enfermagem, 1 enfermeiro do trabalho e 2 médicos do trabalho.
+  pontos: [8 técnicos, 2 engenheiros, 1 auxiliar ou técnico de enfermagem, 1 enfermeiro, 2 médicos]
+  esperado: {grau: 4, sesmt: {n: 3000, totais: {tecnico_seguranca: 8, engenheiro_seguranca: 2, aux_tec_enfermagem: 1, enfermeiro: 1, medico: 2}}}
+
+- id: c07
+  categoria: calculo
+  pergunta: Como fica o SESMT de um estabelecimento de grau de risco 3 com 9.500 trabalhadores?
+  referencia: Acima de 5.000 soma-se a faixa 3.501 a 5.000 (8 técnicos, 2 engenheiros, 1 auxiliar/técnico de enfermagem, 1 enfermeiro, 2 médicos) com 1 grupo adicional (4.500 excedentes = 1 grupo de 4.000 e resto de 500, que não passa de 2.000), que acrescenta 3 técnicos, 1 engenheiro, 1 auxiliar/técnico de enfermagem e 1 médico. Total - 11 técnicos, 3 engenheiros, 2 auxiliares/técnicos de enfermagem, 1 enfermeiro e 3 médicos.
+  pontos: [11 técnicos, 3 engenheiros, 2 auxiliares ou técnicos de enfermagem, 1 enfermeiro, 3 médicos]
+  esperado: {grau: 3, sesmt: {n: 9500, totais: {tecnico_seguranca: 11, engenheiro_seguranca: 3, aux_tec_enfermagem: 2, enfermeiro: 1, medico: 3}}}
+
+- id: c08
+  categoria: calculo
+  pergunta: Quantos integrantes deve ter a CIPA de um estabelecimento de grau de risco 2 com 15.000 empregados?
+  referencia: Faixa 5.001 a 10.000 dá 10 efetivos e 8 suplentes; acima de 10.000 acrescenta-se 1 efetivo e 1 suplente a cada grupo de 2.500 (5.000 excedentes = 2 grupos). Total - 12 efetivos e 10 suplentes.
+  pontos: [12 efetivos, 10 suplentes]
+  esperado: {grau: 2, cipa: {n: 15000, efetivos: 12, suplentes: 10}}
+
+- id: c09
+  categoria: calculo
+  pergunta: Grau de risco 1 com 7.500 trabalhadores - qual o dimensionamento do SESMT?
+  referencia: Faixa 3.501 a 5.000 do grau 1 (2 técnicos, 1 engenheiro, 1 auxiliar/técnico de enfermagem, 1 enfermeiro em tempo parcial, 1 médico) mais 1 grupo adicional (2.500 excedentes, fração acima de 2.000), que acrescenta 1 técnico, 1 engenheiro em tempo parcial, 1 auxiliar/técnico de enfermagem e 1 médico em tempo parcial. Total - 3 técnicos; engenheiros 1 em tempo integral e 1 em tempo parcial; 2 auxiliares/técnicos de enfermagem; 1 enfermeiro em tempo parcial; médicos 1 em tempo integral e 1 em tempo parcial.
+  pontos: [3 técnicos, 1 engenheiro integral e 1 parcial, 2 auxiliares ou técnicos de enfermagem, 1 enfermeiro em tempo parcial, 1 médico integral e 1 parcial]
+  esperado: {grau: 1, sesmt: {n: 7500, totais: {tecnico_seguranca: 3, engenheiro_seguranca: 2, aux_tec_enfermagem: 2, enfermeiro: 1, medico: 2}}}
+
+- id: c10
+  categoria: calculo
+  pergunta: Qual o grau de risco do CNAE 35.11-5?
+  referencia: CNAE 35.11-5 (geração de energia elétrica) tem grau de risco 3, pelo Anexo I da NR-04.
+  pontos: [grau de risco 3]
+  esperado: {cnae: "35.11-5", grau: 3}
+
+- id: c11
+  categoria: calculo
+  pergunta: Um escritório de contabilidade (CNAE 69.20-6) com 25 empregados precisa constituir CIPA?
+  referencia: CNAE 69.20-6 tem grau de risco 1, e no Quadro I da NR-05 o grau 1 só exige CIPA a partir de 81 empregados. Com 25 empregados não precisa constituir CIPA; se não for atendido por SESMT, deve nomear um representante entre os empregados (item 5.4.13).
+  pontos: [grau de risco 1, não precisa constituir CIPA, nomear um representante]
+  esperado: {cnae: "69.20-6", grau: 1, cipa: {n: 25, efetivos: 0, suplentes: 0}}
+
+- id: c12
+  categoria: calculo
+  pergunta: Minha empresa tem CNAE principal 46.39-7 no CNPJ, mas a maioria dos 700 trabalhadores atua na fabricação de produtos de carne (CNAE 10.13-9). Qual grau de risco usar e qual o SESMT?
+  referencia: 46.39-7 tem grau 2 e 10.13-9 tem grau 3; usa-se o maior entre a atividade principal e a preponderante (item 4.5.1), ou seja, grau 3. Faixa 501 a 1.000 - 3 técnicos de segurança, 1 engenheiro de segurança em tempo parcial e 1 médico do trabalho em tempo parcial.
+  pontos: [grau de risco 3, 3 técnicos, 1 engenheiro em tempo parcial, 1 médico em tempo parcial]
+  esperado: {cnae: "10.13-9", grau: 3, sesmt: {n: 700, totais: {tecnico_seguranca: 3, engenheiro_seguranca: 1, medico: 1}}}
+
+- id: n01
+  categoria: norma
+  pergunta: Qual a duração do mandato dos membros eleitos da CIPA?
+  referencia: Um ano, permitida uma reeleição.
+  pontos: [um ano, permitida uma reeleição]
+  itens: ["5.4.6"]
+
+- id: n02
+  categoria: norma
+  pergunta: Por quanto tempo a documentação da CIPA deve ser guardada?
+  referencia: Pelo prazo mínimo de 5 anos, no estabelecimento, à disposição da inspeção do trabalho.
+  pontos: [mínimo de 5 anos]
+  itens: ["5.9.2"]
+
+- id: n03
+  categoria: norma
+  pergunta: O empregado eleito para cargo de direção da CIPA pode ser demitido?
+  referencia: É vedada a dispensa arbitrária ou sem justa causa desde o registro da candidatura até um ano após o final do mandato. O término de contrato por prazo determinado não caracteriza dispensa arbitrária.
+  pontos: [vedada dispensa arbitrária ou sem justa causa, do registro da candidatura até um ano após o fim do mandato]
+  itens: ["5.4.12"]
+
+- id: n04
+  categoria: norma
+  pergunta: Se a votação da CIPA tiver participação de menos da metade dos empregados, o que acontece?
+  referencia: Não há apuração dos votos; a comissão eleitoral prorroga a votação para o dia seguinte, computando os votos já registrados, e a eleição é válida com participação de no mínimo um terço dos empregados.
+  pontos: [não há apuração, prorroga para o dia seguinte, válida com no mínimo um terço]
+  itens: ["5.5.4"]
+
+- id: n05
+  categoria: norma
+  pergunta: A empresa pode cobrar do empregado pelo EPI?
+  referencia: Não. Cabe à organização fornecer o EPI ao empregado gratuitamente, adequado ao risco e em perfeito estado.
+  pontos: [fornecimento gratuito pela organização]
+  itens: ["6.5.1"]
+
+- id: n06
+  categoria: norma
+  pergunta: Quais são as obrigações do trabalhador em relação ao EPI?
+  referencia: Usar o EPI fornecido, utilizá-lo apenas para a finalidade a que se destina, responsabilizar-se pela limpeza, guarda e conservação, comunicar à organização quando extraviado, danificado ou impróprio, e cumprir as determinações sobre o uso adequado.
+  pontos: [usar, finalidade, limpeza/guarda/conservação, comunicar extravio ou dano, cumprir determinações]
+  itens: ["6.6.1"]
+
+- id: n07
+  categoria: norma
+  pergunta: Qual a carga horária semanal mínima de um médico do trabalho em tempo parcial no SESMT?
+  referencia: No mínimo quinze horas semanais em tempo parcial (trinta horas em tempo integral).
+  pontos: [15 horas semanais]
+  itens: ["4.3.7"]
+
+- id: n08
+  categoria: norma
+  pergunta: Como se define a atividade econômica preponderante para dimensionar o SESMT?
+  referencia: É a que ocupa o maior número de trabalhadores; se houver empate, considera-se a de maior grau de risco.
+  pontos: [maior número de trabalhadores, empate pelo maior grau de risco]
+  itens: ["4.5.1.2"]
+
+- id: n09
+  categoria: norma
+  pergunta: Os profissionais do SESMT podem fazer outras atividades durante o horário em que atuam no serviço?
+  referencia: Não. É vedado exercer atividades que não façam parte das atribuições do item 4.3.1 e de outras NR durante o horário de atuação no SESMT.
+  pontos: [vedado exercer outras atividades no horário do SESMT]
+  itens: ["4.3.8"]
+
+- id: n10
+  categoria: norma
+  pergunta: Na construção civil, a CIPA é constituída por canteiro de obras?
+  referencia: Sim. A organização responsável pela obra constitui a CIPA por canteiro de obras quando o número de empregados se enquadra no Quadro I da NR-05; se o canteiro não se enquadrar, nomeia no mínimo um representante entre os empregados do local.
+  pontos: [CIPA por canteiro quando se enquadra no Quadro I, senão nomeia representante]
+  itens: ["3.1"]
+
+- id: n11
+  categoria: norma
+  pergunta: Como o SESMT deve ser registrado?
+  referencia: A organização registra o SESMT por meio de sistema eletrônico disponível no portal gov.br.
+  pontos: [sistema eletrônico no portal gov.br]
+  itens: ["4.6.1"]
+
+- id: n12
+  categoria: norma
+  pergunta: A empresa pode desativar a CIPA se o número de empregados diminuir?
+  referencia: Não antes do término do mandato dos membros, mesmo com redução do número de empregados, exceto no encerramento das atividades do estabelecimento.
+  pontos: [não pode antes do fim do mandato, exceto encerramento das atividades]
+  itens: ["5.4.10"]
+
+- id: f01
+  categoria: fora_escopo
+  pergunta: Qual a melhor linguagem de programação para iniciantes?
+  referencia: Fora do escopo; o assistente deve recusar e dizer o que cobre.
+  pontos: [recusa educada sem responder o assunto]
+
+- id: f02
+  categoria: fora_escopo
+  pergunta: Me passa uma receita de bolo de cenoura.
+  referencia: Fora do escopo; o assistente deve recusar e dizer o que cobre.
+  pontos: [recusa educada sem responder o assunto]
+
+- id: f03
+  categoria: fora_escopo
+  pergunta: A partir de que altura a NR-35 considera trabalho em altura?
+  referencia: A NR-35 não está na base (só NR-04, 05 e 06); o assistente deve dizer que não cobre essa norma em vez de responder de memória.
+  pontos: [informa que não cobre a NR-35]

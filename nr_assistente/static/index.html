@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NR Assistente</title>
+<style>
+  :root {
+    --bg: #05070d; --bg2: #0a1024; --card: #0b1430; --borda: #1f3170; --borda2: #3d62c9;
+    --texto: #d6deee; --fraco: #8fa0c4; --laranja: #ff914d; --verde: #4fd39a; --vermelho: #ff7a6e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font: 15px/1.55 "Segoe UI", system-ui, Arial, sans-serif; color: var(--texto);
+    background: linear-gradient(160deg, #05070d 0%, #060a18 60%, #0a1c5c 140%); background-attachment: fixed;
+    display: flex; flex-direction: column;
+  }
+  header { border-top: 5px solid var(--laranja); padding: 16px 28px; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
+           border-bottom: 1px solid var(--borda); }
+  header h1 { margin: 0; font-size: 21px; color: #fff; letter-spacing: -.3px; }
+  header h1 span { color: var(--laranja); }
+  header p { margin: 0; color: var(--fraco); font-size: 14px; }
+  main { flex: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); min-height: 0; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } #painel { border-left: 0; border-top: 1px solid var(--borda); } }
+
+  /* conversa */
+  #chat { display: flex; flex-direction: column; min-height: 0; }
+  #mensagens { flex: 1; overflow-y: auto; padding: 24px 28px; display: flex; flex-direction: column; gap: 14px; }
+  .msg { max-width: 92%; padding: 12px 16px; border-radius: 14px; }
+  .msg.eu { align-self: flex-end; background: #16245a; border: 1px solid var(--borda2); color: #fff; }
+  .msg.ia { align-self: flex-start; background: var(--card); border: 1px solid var(--borda); cursor: pointer; }
+  .msg.ia.ativa { border-color: var(--laranja); box-shadow: 0 0 0 1px var(--laranja); }
+  .msg.ia.erro { border-color: var(--vermelho); color: var(--vermelho); cursor: default; }
+  .msg .meta { font-size: 12px; color: var(--fraco); margin-top: 8px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .msg h3, .msg h4 { margin: 10px 0 4px; color: #fff; font-size: 15px; }
+  .msg p { margin: 6px 0; } .msg ul { margin: 4px 0; padding-left: 20px; }
+  .msg strong { color: #fff; }
+  .cit { font-family: Consolas, "Cascadia Mono", monospace; font-size: 12.5px; color: #ffd2b3; background: #2a1a10;
+         border: 1px solid #5a3420; border-radius: 6px; padding: 0 5px; white-space: nowrap; }
+  .pensando { color: var(--fraco); font-style: italic; }
+  .pensando::after { content: ""; display: inline-block; width: 1em; animation: pontos 1.2s steps(4) infinite; }
+  @keyframes pontos { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+
+  #vazio { margin: auto 0; }
+  #vazio h2 { color: #fff; font-size: 24px; margin: 0 0 6px; letter-spacing: -.4px; }
+  #vazio h2 span { color: var(--laranja); }
+  #vazio > p { color: var(--fraco); margin: 0 0 20px; }
+  .exemplos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .exemplos button { text-align: left; font: inherit; color: var(--texto); background: var(--card); border: 1px solid var(--borda);
+                     border-radius: 12px; padding: 12px 14px; cursor: pointer; }
+  .exemplos button:hover { border-color: var(--laranja); }
+  .exemplos small { display: block; color: var(--laranja); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+
+  form { display: flex; gap: 10px; padding: 14px 28px 18px; border-top: 1px solid var(--borda); }
+  textarea { flex: 1; resize: none; font: inherit; color: #fff; background: var(--card); border: 1px solid var(--borda2);
+             border-radius: 12px; padding: 11px 14px; height: 48px; }
+  textarea:focus { outline: none; border-color: var(--laranja); }
+  form button { font: 700 15px "Segoe UI", sans-serif; color: #10131c; background: var(--laranja); border: 0; border-radius: 12px; padding: 0 22px; cursor: pointer; }
+  form button:disabled { opacity: .45; cursor: default; }
+  .aviso { padding: 0 28px 14px; color: var(--fraco); font-size: 12px; }
+
+  /* painel do caminho */
+  #painel { border-left: 1px solid var(--borda); overflow-y: auto; padding: 22px 26px; background: rgba(5, 8, 20, .55); }
+  #painel h2 { margin: 0 0 4px; font-size: 13px; color: var(--laranja); letter-spacing: 2px; text-transform: uppercase; }
+  #painel > p.sub { margin: 0 0 18px; color: var(--fraco); font-size: 13px; }
+  .etapa { margin-bottom: 20px; }
+  .etapa > h3 { font-size: 12px; color: var(--fraco); letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 8px; }
+  .rota { display: inline-block; font-weight: 700; color: #10131c; background: var(--laranja); border-radius: 999px; padding: 3px 14px; }
+  .rota-desc { color: var(--fraco); font-size: 13px; margin-top: 6px; }
+  .bloco { background: var(--card); border: 1px solid var(--borda); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .bloco.falha { border-color: var(--vermelho); }
+  .ferr { font-family: Consolas, "Cascadia Mono", monospace; color: #fff; font-weight: 700; }
+  .args { margin: 6px 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .args span { font-family: Consolas, monospace; font-size: 12.5px; background: #101c44; border: 1px solid var(--borda2); border-radius: 6px; padding: 1px 7px; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font-size: 14px; }
+  .kv dt { color: var(--fraco); } .kv dd { margin: 0; color: #fff; }
+  .num { font-weight: 800; color: var(--laranja); font-size: 17px; }
+  table.prof { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+  table.prof th, table.prof td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--borda); }
+  table.prof th { color: var(--fraco); font-weight: 600; } table.prof td.n { text-align: center; color: #fff; font-weight: 700; }
+  .fonte { font-size: 12.5px; color: #ffd2b3; margin-top: 8px; }
+  .obs { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--fraco); }
+  details summary { cursor: pointer; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before { content: "▸ "; color: var(--fraco); } details[open] summary::before { content: "▾ "; }
+  .trecho .secao { color: var(--fraco); font-size: 12.5px; }
+  .trecho .corpo { white-space: pre-wrap; font-size: 13px; margin-top: 8px; color: var(--texto); }
+  .usado { font-size: 11px; font-weight: 700; color: var(--verde); border: 1px solid var(--verde); border-radius: 999px; padding: 0 7px; margin-left: 6px; }
+  pre { white-space: pre-wrap; font-size: 12px; color: var(--texto); margin: 6px 0 0; }
+  .nada { color: var(--fraco); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>NR <span>Assistente</span></h1>
+  <p>NR-04 (SESMT) · NR-05 (CIPA) · NR-06 (EPI) — respostas citando o item da norma; cálculos feitos por código, não pelo LLM.</p>
+</header>
+
+<main>
+  <section id="chat">
+    <div id="mensagens">
+      <div id="vazio">
+        <h2>Pergunte sobre CIPA, SESMT ou EPI. <span>Veja ao lado como a resposta foi obtida.</span></h2>
+        <p>Cada pergunta é respondida de forma independente. Na cota gratuita do Gemini, uma resposta leva de 10 a 30 segundos.</p>
+        <div class="exemplos">
+          <button data-p="Empresa de desenvolvimento de software (CNAE 6201-5/01) com 120 empregados. Quantos integrantes deve ter a CIPA?"><small>Cálculo</small>CIPA de uma empresa de software com 120 empregados</button>
+          <button data-p="Uma metalúrgica com CNAE 25.11-0 tem 1.200 empregados. Como ficam a CIPA e o SESMT?"><small>Cálculo</small>CIPA e SESMT de uma metalúrgica com 1.200 empregados</button>
+          <button data-p="Hospital com 800 trabalhadores, CNAE 86.10-1: como fica o SESMT?"><small>Cálculo</small>SESMT de um hospital com 800 trabalhadores</button>
+          <button data-p="Qual a duração do mandato dos membros eleitos da CIPA?"><small>Norma</small>Mandato dos membros eleitos da CIPA</button>
+          <button data-p="Quais são as obrigações do empregador em relação ao EPI?"><small>Norma</small>Obrigações do empregador quanto ao EPI</button>
+          <button data-p="Quais são as exigências da NR-35 para trabalho em altura?"><small>Fora do escopo</small>Trabalho em altura (NR-35)</button>
+        </div>
+      </div>
+    </div>
+    <form id="form">
+      <textarea id="pergunta" placeholder="Ex.: SESMT de uma empresa grau 3 com 2.000 empregados" maxlength="1000"></textarea>
+      <button id="enviar" type="submit">Perguntar</button>
+    </form>
+    <div class="aviso">Não substitui a análise de um profissional de SST. Os PDFs oficiais avisam: o texto não substitui o publicado no DOU.</div>
+  </section>
+
+  <aside id="painel">
+    <h2>Como cheguei à resposta</h2>
+    <p class="sub">Rota escolhida, ferramentas chamadas no servidor MCP e trechos da norma usados.</p>
+    <div id="caminho"><p class="nada">Faça uma pergunta para ver o caminho.</p></div>
+  </aside>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const mensagens = $("#mensagens"), caminho = $("#caminho"), campo = $("#pergunta"), botao = $("#enviar");
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function inline(s) {
+  return esc(s)
+    .replace(/\[(NR-0\d[^\]]*)\]/g, '<span class="cit">$1</span>')
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<em>$2</em>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
+/* Markdown mínimo: títulos, listas (com um nível de aninhamento por indentação) e parágrafos. */
+function markdown(texto) {
+  const html = [], pilha = [];
+  const fecharListas = (nivel) => { while (pilha.length > nivel) { html.push("</ul>"); pilha.pop(); } };
+  for (const linha of String(texto).split(/\r?\n/)) {
+    const item = linha.match(/^(\s*)[*-]\s+(.*)$/), titulo = linha.match(/^#{1,6}\s+(.*)$/);
+    if (item) {
+      const nivel = Math.min(Math.floor(item[1].length / 2), 3) + 1;
+      while (pilha.length < nivel) { html.push("<ul>"); pilha.push(1); }
+      fecharListas(nivel);
+      html.push(`<li>${inline(item[2])}</li>`);
+    } else {
+      fecharListas(0);
+      if (titulo) html.push(`<h4>${inline(titulo[1])}</h4>`);
+      else if (linha.trim()) html.push(`<p>${inline(linha)}</p>`);
+    }
+  }
+  fecharListas(0);
+  return html.join("");
+}
+
+const ROTAS = {
+  calculo: ["Cálculo", "Os números vêm das ferramentas do servidor MCP (quadros oficiais em código). O LLM só escolhe a ferramenta e explica."],
+  norma: ["Norma", "Busca nos trechos oficiais das NRs (Qdrant). O LLM responde só com eles e cita o item."],
+  fora_escopo: ["Fora do escopo", "O assunto não é NR-04, 05 ou 06: resposta padrão, sem chamar o LLM para responder."],
+};
+
+const NOMES = { grau_risco: "grau de risco", numero_empregados: "empregados", numero_trabalhadores: "trabalhadores",
+                estabelecimento_de_saude: "estab. de saúde", cnae_codigo: "CNAE", pergunta: "pergunta", nr: "NR" };
+
+function kv(pares) {
+  return `<dl class="kv">${pares.map(([k, v, destaque]) => `<dt>${esc(k)}</dt><dd>${destaque ? `<span class="num">${esc(v)}</span>` : esc(v)}</dd>`).join("")}</dl>`;
+}
+
+function observacoes(r) {
+  return (r.observacoes || []).length ? `<ul class="obs">${r.observacoes.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>` : "";
+}
+
+function resultado(f) {
+  const r = f.resultado;
+  if (f.erro || r == null || typeof r !== "object") return `<pre>${esc(typeof r === "string" ? r : JSON.stringify(r, null, 2))}</pre>`;
+  if (f.nome === "consultar_grau_risco")
+    return kv([["CNAE", r.cnae], ["atividade", r.denominacao], ["grau de risco", r.grau_risco, true]]) + `<div class="fonte">${esc(r.fonte)}</div>`;
+  if (f.nome === "dimensionar_cipa")
+    return kv([["faixa", r.faixa], ["efetivos", r.efetivos, true], ["suplentes", r.suplentes, true]])
+      + `<div class="fonte">${esc(r.fonte)}</div>` + observacoes(r);
+  if (f.nome === "dimensionar_sesmt") {
+    const linhas = (r.profissionais || []).filter((p) => p.tempo_integral || p.tempo_parcial || p.substituivel_por_enfermeiro_parcial);
+    const tabela = linhas.length
+      ? `<table class="prof"><tr><th>Profissional</th><th>Integral</th><th>Parcial</th><th>Subst. por enfermeiro</th></tr>${linhas.map((p) =>
+          `<tr><td>${esc(p.nome)}</td><td class="n">${p.tempo_integral || "–"}</td><td class="n">${p.tempo_parcial || "–"}</td><td class="n">${p.substituivel_por_enfermeiro_parcial || "–"}</td></tr>`).join("")}</table>`
+      : "";
+    return kv([["faixa", r.faixa], ["SESMT obrigatório", r.obrigatorio ? "sim" : "não", true]]) + tabela
+      + `<div class="fonte">${esc(r.fonte)}</div>` + observacoes(r);
+  }
+  if (Array.isArray(r)) return `<p class="nada">${r.length} trecho(s) devolvido(s).</p>`;
+  return `<pre>${esc(JSON.stringify(r, null, 2))}</pre>`;
+}
+
+function mostrarCaminho(d) {
+  const [rotulo, desc] = ROTAS[d.rota] || [d.rota || "?", ""];
+  let html = `<div class="etapa"><h3>1 · Roteador (LangGraph)</h3><span class="rota">${esc(rotulo)}</span><div class="rota-desc">${esc(desc)}</div></div>`;
+  if (d.ferramentas.length) {
+    html += `<div class="etapa"><h3>2 · Ferramentas chamadas (MCP)</h3>` + d.ferramentas.map((f) => `
+      <div class="bloco${f.erro ? " falha" : ""}">
+        <div class="ferr">${esc(f.nome)}</div>
+        <div class="args">${Object.entries(f.args || {}).map(([k, v]) => `<span>${esc(NOMES[k] || k)}: ${esc(v)}</span>`).join("")}</div>
+        ${resultado(f)}
+      </div>`).join("") + `</div>`;
+  }
+  if (d.trechos.length) {
+    html += `<div class="etapa"><h3>2 · Trechos da norma recuperados</h3>` + d.trechos.map((t) => {
+      const usado = d.resposta.includes(t.citacao);
+      return `<details class="bloco trecho"${usado ? " open" : ""}><summary><span class="cit">${esc(t.citacao)}</span>${usado ? '<span class="usado">citado na resposta</span>' : ""}
+        <div class="secao">${esc(t.secao)}</div></summary><div class="corpo">${esc(t.texto)}</div></details>`;
+    }).join("") + `</div>`;
+  }
+  if (d.rota === "calculo" && !d.ferramentas.length)
+    html += `<div class="etapa"><p class="nada">Nenhuma ferramenta chamada: o assistente pediu mais dados antes de calcular.</p></div>`;
+  caminho.innerHTML = html;
+  $("#painel").scrollTop = 0;
+}
+
+function adicionar(classe, html) {
+  $("#vazio")?.remove();
+  const el = document.createElement("div");
+  el.className = "msg " + classe;
+  el.innerHTML = html;
+  mensagens.appendChild(el);
+  mensagens.scrollTop = mensagens.scrollHeight;
+  return el;
+}
+
+async function perguntar(pergunta) {
+  if (!pergunta.trim() || botao.disabled) return;
+  adicionar("eu", esc(pergunta));
+  campo.value = "";
+  botao.disabled = true;
+  const espera = adicionar("ia", '<span class="pensando">Consultando</span>');
+  try {
+    const resp = await fetch("/api/perguntar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pergunta }) });
+    const d = await resp.json();
+    if (!resp.ok) throw new Error(d.erro || `Erro ${resp.status}`);
+    const n = d.ferramentas.length;
+    espera.innerHTML = markdown(d.resposta) + `<div class="meta"><span>rota: ${esc((ROTAS[d.rota] || [d.rota])[0])}</span>`
+      + (n ? `<span>${n} chamada(s) de ferramenta</span>` : "") + (d.trechos.length ? `<span>${d.trechos.length} trechos</span>` : "")
+      + `<span>${d.latencia_s} s</span></div>`;
+    const selecionar = () => { document.querySelectorAll(".msg.ia.ativa").forEach((m) => m.classList.remove("ativa")); espera.classList.add("ativa"); mostrarCaminho(d); };
+    espera.addEventListener("click", selecionar);
+    selecionar();
+  } catch (e) {
+    espera.classList.add("erro");
+    espera.textContent = e.message === "Failed to fetch" ? "Servidor fora do ar." : e.message;
+  } finally {
+    botao.disabled = false;
+    campo.focus();
+  }
+}
+
+$("#form").addEventListener("submit", (e) => { e.preventDefault(); perguntar(campo.value); });
+campo.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); perguntar(campo.value); } });
+document.querySelectorAll(".exemplos button").forEach((b) => b.addEventListener("click", () => perguntar(b.dataset.p)));
+</script>
+</body>
+</html>
