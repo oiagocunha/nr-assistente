@@ -25,6 +25,6 @@ O que mais me ensinou:
 
 Limitações: são 27 perguntas escritas por mim, o juiz é um LLM (li os vereditos negativos) e nada disso substitui um profissional de SST.
 
-Código, testes e avaliação: [link do repositório]
+Código, testes e avaliação: https://github.com/oiagocunha/nr-assistente
 
 #InteligenciaArtificial #LLM #RAG #MCP #SegurancaDoTrabalho #Python
