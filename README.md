@@ -137,3 +137,7 @@ PDFs oficiais em `data/raw/`, baixados das páginas das normas em gov.br (Minist
 - NR-04: `nr-04-atualizada-2023.pdf` (redação da Portaria MTP nº 2.318/2022, alterada pela 4.219/2022)
 - NR-05: `NR05atualizada2023.pdf`
 - NR-06: `nr-06-atualizada-2025-ii.pdf`
+
+## Licença
+
+[GNU AGPL-3.0](LICENSE). Você pode usar, estudar e modificar o código. Se oferecer uma versão modificada como serviço, precisa disponibilizar o código-fonte dela sob a mesma licença.
